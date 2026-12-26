@@ -25,8 +25,10 @@ cat >/tmp/vuaproxy-static.Caddyfile <<'EOF'
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
-		Strict-Transport-Security "max-age=86400"
+		Strict-Transport-Security "max-age=31536000"
 	}
+	@blocked path /serve.js /images/faq/faq-support-red.png
+	respond @blocked 404
 	@static path /images/* /favicon.ico /favicon.png
 	header @static Cache-Control "public, max-age=604800"
 	redir /vi/chia-se/* /chia-se 301

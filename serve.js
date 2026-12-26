@@ -158,9 +158,81 @@ function resolveFile(urlPath) {
   return direct;
 }
 
+const LISTING_SEO = {
+  "/tat-ca-san-pham/proxy": {
+    title: "Tất cả Proxy — Datacenter, Dân cư & Proxy VN | Vua Proxy",
+    crumb: "Tất cả Proxy",
+    parent: false
+  },
+  "/tat-ca-san-pham/proxy/proxy-datacenter": {
+    title: "Mua Proxy Datacenter giá rẻ | Vua Proxy",
+    crumb: "Proxy Datacenter",
+    parent: true
+  },
+  "/tat-ca-san-pham/proxy/proxy-dan-cu": {
+    title: "Mua Proxy Dân cư giá rẻ | Vua Proxy",
+    crumb: "Proxy Dân cư",
+    parent: true
+  },
+  "/tat-ca-san-pham/proxy/proxy-dan-cu-viet-nam": {
+    title: "Mua Proxy dân cư Việt Nam giá rẻ | Vua Proxy",
+    crumb: "Proxy dân cư Việt Nam",
+    parent: true
+  },
+  "/tat-ca-san-pham/proxy/luna-proxy": {
+    title: "Mua Luna proxy giá rẻ | Vua Proxy",
+    crumb: "Luna proxy",
+    parent: true
+  },
+  "/tat-ca-san-pham/proxy/9proxy": {
+    title: "Mua 9Proxy giá rẻ | Vua Proxy",
+    crumb: "9Proxy",
+    parent: true
+  }
+};
+
+function rewriteListingHtml(html, pathname) {
+  const info = LISTING_SEO[pathname];
+  if (!info) return html;
+  const url = "https://www.vuaproxy.cloud" + pathname;
+  const items = [
+    { "@type": "ListItem", position: 1, name: "Trang chủ", item: "https://www.vuaproxy.cloud/" },
+    { "@type": "ListItem", position: 2, name: "Tất cả Proxy", item: "https://www.vuaproxy.cloud/tat-ca-san-pham" }
+  ];
+  if (info.parent) items.push({ "@type": "ListItem", position: 3, name: info.crumb, item: url });
+  else {
+    items[1].name = info.crumb;
+    items[1].item = url;
+  }
+  const ld =
+    '<script type="application/ld+json" id="listingBreadcrumbJsonLd">' +
+    JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: items
+    }) +
+    "</script>";
+  return html
+    .replace(/<title>[^<]*<\/title>/, "<title>" + info.title + "</title>")
+    .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">')
+    .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">')
+    .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + info.title + '">')
+    .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + info.title + '">')
+    .replace(
+      /<script type="application\/ld\+json" id="listingBreadcrumbJsonLd">[\s\S]*?<\/script>/,
+      ld
+    );
+}
+
 const server = http.createServer((req, res) => {
   try {
-    const resolved = resolveFile(req.url || "/");
+    const rawUrl = req.url || "/";
+    const pathname = decodeURIComponent(rawUrl.split("?")[0]).replace(/\/+$/, "") || "/";
+    if (pathname === "/serve.js" || pathname === "/images/faq/faq-support-red.png") {
+      send(res, 404, "Not found");
+      return;
+    }
+    const resolved = resolveFile(rawUrl);
     if (resolved && typeof resolved === "object" && resolved.redirect) {
       res.writeHead(301, { Location: resolved.redirect });
       res.end();
@@ -173,7 +245,11 @@ const server = http.createServer((req, res) => {
         return;
       }
       const ext = path.extname(fullPath);
-      send(res, 200, data, types[ext] || "application/octet-stream");
+      let body = data;
+      if (ext === ".html" && LISTING_SEO[pathname]) {
+        body = Buffer.from(rewriteListingHtml(data.toString("utf8"), pathname), "utf8");
+      }
+      send(res, 200, body, types[ext] || "application/octet-stream");
     });
   } catch (e) {
     send(res, 500, "Server error");

@@ -56,7 +56,7 @@
     document.querySelectorAll("#walletBalanceBadge, .wallet-balance-badge, #cartTotalTop").forEach((el) => el.remove());
   }
 
-  const SHELL_VER = "v27";
+  const SHELL_VER = "v28";
 
   function navLinksHtml() {
     return (
@@ -82,7 +82,7 @@
       '<svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
       "</button>" +
       '<a href="/" class="logo">' +
-      '<img class="logo-img" src="/images/logo-vuaproxy.webp?v=20261225" alt="Vua Proxy - Proxy tĩnh & proxy xoay">' +
+      '<img class="logo-img" src="/images/logo-vuaproxy.webp?v=20261225" alt="Vua Proxy - Proxy tĩnh & proxy xoay" width="520" height="140">' +
       "</a>" +
       '<div class="search-bar">' +
       '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
@@ -198,17 +198,38 @@
     inner.dataset.chatLinked = "1";
   }
 
-  /** Desktop side rail: bỏ AI / Game / Khóa học */
+  /** Desktop side rail: bỏ AI / Game / Khóa học, trỏ đúng trang lọc */
   function ensureCleanSideNav() {
     const nav = document.getElementById("sideNav") || document.querySelector(".side-nav");
     if (!nav) return;
     const kill =
       /tai-khoan-cong-cu-ai|\/game(?:\/|$)|\/khoa-hoc(?:\/|$)|buff-|netflix|spotify|capcut|canva|chatgpt/i;
+    const hrefByTitle = {
+      "Tất cả Proxy": "/tat-ca-san-pham",
+      "Proxy Datacenter": "/tat-ca-san-pham/proxy/proxy-datacenter",
+      "Proxy Dân cư": "/tat-ca-san-pham/proxy/proxy-dan-cu",
+      "Proxy dân cư Việt Nam": "/tat-ca-san-pham/proxy/proxy-dan-cu-viet-nam"
+    };
     nav.querySelectorAll("a.side-nav-item").forEach((a) => {
       const href = a.getAttribute("href") || "";
-      const title = a.getAttribute("title") || a.textContent || "";
-      if (kill.test(href) || /AI|Game|Khóa học|Netflix|Spotify/i.test(title)) a.remove();
+      const title = (a.getAttribute("title") || a.textContent || "").trim();
+      if (kill.test(href) || /AI|Game|Khóa học|Netflix|Spotify/i.test(title)) {
+        a.remove();
+        return;
+      }
+      if (hrefByTitle[title]) a.setAttribute("href", hrefByTitle[title]);
     });
+    if (!nav.querySelector('a.side-nav-item[title="Proxy dân cư Việt Nam"]')) {
+      const danCu = nav.querySelector('a.side-nav-item[title="Proxy Dân cư"]');
+      const vn = document.createElement("a");
+      vn.href = "/tat-ca-san-pham/proxy/proxy-dan-cu-viet-nam";
+      vn.className = "side-nav-item";
+      vn.title = "Proxy dân cư Việt Nam";
+      vn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21V9"/><path d="M8 9h8"/><path d="M6 21h12"/><path d="M9 6c-2 1-3 3-3 5"/><path d="M15 6c2 1 3 3 3 5"/></svg>';
+      if (danCu && danCu.parentNode) danCu.insertAdjacentElement("afterend", vn);
+      else nav.appendChild(vn);
+    }
   }
 
   function normalizeNavActions(force) {
@@ -348,21 +369,18 @@
   }
 
   function remapLegacyProductListingLinks() {
+    const legacyShop =
+      /\/(?:vi\/)?tat-ca-san-pham\/(?:tai-khoan-cong-cu-ai|game|khoa-hoc|buff-|netflix|spotify|capcut|canva|chatgpt)/i;
     document.querySelectorAll('a[href*="/tat-ca-san-pham"]').forEach((a) => {
       const raw = a.getAttribute("href") || "";
       try {
         const u = new URL(raw, location.origin);
         const path = (u.pathname || "").replace(/\/+$/, "") || "/";
-        // Giữ URL chi tiết sản phẩm dạng .../slug-12345
         if (/\/tat-ca-san-pham\/[^/]+-\d+$/i.test(path)) return;
-        if (path === "/tat-ca-san-pham" || /^\/tat-ca-san-pham\//i.test(path)) {
-          a.setAttribute("href", "/tat-ca-khu-vuc");
-          if (/tất cả sản phẩm|tất cả proxy|tài khoản/i.test(a.getAttribute("title") || "")) {
-            a.setAttribute("title", "Tất cả quốc gia");
-          }
-          if (/^\s*Tất cả (sản phẩm|Proxy)\s*$/i.test((a.textContent || "").trim())) {
-            a.textContent = "Tất cả quốc gia";
-          }
+        if (!legacyShop.test(path)) return;
+        a.setAttribute("href", "/tat-ca-khu-vuc");
+        if (/tất cả sản phẩm|tài khoản/i.test(a.getAttribute("title") || "")) {
+          a.setAttribute("title", "Tất cả quốc gia");
         }
       } catch (_) {}
     });
@@ -483,7 +501,7 @@
       '<div class="container footer-grid">' +
       '<div class="footer-col footer-col-brand">' +
       '<a href="/" class="logo footer-logo">' +
-      '<img class="logo-img" src="/images/logo-vuaproxy.webp?v=20261225" alt="Vua Proxy">' +
+      '<img class="logo-img" src="/images/logo-vuaproxy.webp?v=20261225" alt="Vua Proxy" width="520" height="140">' +
       "</a>" +
       '<p class="footer-desc">Vua Proxy cung cấp proxy tĩnh IPv4 và proxy xoay residential đa quốc gia — IP sạch, giao tự động, bảo hành rõ ràng.</p>' +
       '<p class="footer-desc"><strong>Giờ làm việc:</strong> 08:00 - 22:00 , <strong>phục vụ tất cả các ngày</strong> (kể cả Lễ &amp; Tết).</p>' +
@@ -517,7 +535,7 @@
       "</div></div>" +
       '<div class="container footer-bottom">' +
       '<div class="footer-bottom-left">Copyright © 2024 <a href="/"><b>Vua Proxy</b>. All rights reserved.</a></div>' +
-      '<div class="footer-bottom-right"><img src="https://images.dmca.com/Badges/dmca_protected_sml_120l.png?ID=ca3b1e15-a8de-4b84-aedd-c2b4455a16df" alt="DMCA.com Protection Status" loading="lazy"></div>' +
+      '<div class="footer-bottom-right"><img src="https://images.dmca.com/Badges/dmca_protected_sml_120l.png?ID=ca3b1e15-a8de-4b84-aedd-c2b4455a16df" alt="DMCA.com Protection Status" width="121" height="24" loading="lazy"></div>' +
       "</div>";
   }
 
@@ -552,6 +570,7 @@
     ensureSideNavChat();
     ensureCanonicalDrawer();
     remapLegacyProductListingLinks();
+    ensureCleanSideNav();
     wireHeaderSearch();
     ensureCanonicalFooter();
     if (window.VuammoAuth && typeof window.VuammoAuth._wireHeaderAfterNormalize === "function") {

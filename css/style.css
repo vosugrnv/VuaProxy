@@ -1455,7 +1455,7 @@ a.cart-btn,
 .bestseller-band::before{
   content:"";
   position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:url("https://khotaikhoan.net/wp-content/uploads/2026/02/Blue-Gradient-Modern-Coming-Soon-Banner.gif") repeat fixed 0% 0%/cover;
+  background:linear-gradient(125deg,#1d4ed8 0%,#2563eb 45%,#0ea5e9 100%);
 }
 .bestseller-band::after{
   content:"";

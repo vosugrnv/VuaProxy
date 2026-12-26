@@ -222,12 +222,7 @@
       name: shop.name,
       description: shop.bio,
       url: location.href,
-      image: avatarOf(shop),
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: shop.rating,
-        reviewCount: Math.max(12, allProducts.length * 3)
-      }
+      image: avatarOf(shop)
     };
     let script = document.getElementById("shopJsonLd");
     if (!script) {

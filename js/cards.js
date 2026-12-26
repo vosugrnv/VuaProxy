@@ -34,7 +34,7 @@ function productCard(p){
   return `
   <div class="product-card">
     ${discountBadge(p)}
-    <a class="product-thumb" href="${href}"><img src="${p.image}" alt="${escapeAttr(p.name)}" loading="lazy"></a>
+    <a class="product-thumb" href="${href}"><img src="${p.image}" alt="${escapeAttr(p.name)}" width="320" height="320" loading="lazy"></a>
     <div class="product-body">
       <h3><a href="${href}">${p.name}</a></h3>
       <div class="rating"><span class="stars">★★★★★</span> ${rating} · ${sold} đã bán</div>

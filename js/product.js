@@ -146,7 +146,8 @@ function absoluteUrl(){
 
 function applySeo(){
   const title = product.name + " | Mua proxy tại Vua Proxy";
-  const desc = "Mua " + product.name + " chính chủ tại Vua Proxy. Giá từ " + money(product.price) + ", giao proxy tự động, bảo hành 1 đổi 1. Xem gói, đánh giá và FAQ.";
+  const copy = typeof VUAPROXY_productCopy === "function" ? VUAPROXY_productCopy(product) : null;
+  const desc = copy ? copy.meta : ("Mua " + product.name + " chính chủ tại Vua Proxy. Giá từ " + money(product.price) + ", giao proxy tự động, bảo hành 1 đổi 1. Xem gói, đánh giá và FAQ.");
   document.title = title;
 
   const setMeta = (attr, key, content) => {
@@ -198,13 +199,6 @@ function applySeo(){
       price: offerPrice,
       availability:"https://schema.org/InStock",
       seller: {"@type":"Organization", name: shopName}
-    },
-    aggregateRating: {
-      "@type":"AggregateRating",
-      ratingValue: ratingNum.toFixed(1),
-      reviewCount: reviewCount,
-      bestRating:"5",
-      worstRating:"1"
     }
   });
 
@@ -414,20 +408,11 @@ function injectReviewJsonLd(verified){
     el.id = "productReviewsJsonLd";
     document.head.appendChild(el);
   }
-  const avg = realReviewMeta && realReviewMeta.average ? realReviewMeta.average : ratingNum;
-  const count = realReviewMeta && realReviewMeta.count ? realReviewMeta.count : verified.length;
   el.textContent = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     sku: String(product.id),
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: Number(avg).toFixed(1),
-      reviewCount: count,
-      bestRating: "5",
-      worstRating: "1"
-    },
     review: verified.slice(0, 10).map(function(r){
       return {
         "@type": "Review",
@@ -539,6 +524,8 @@ document.getElementById("breadcrumb").innerHTML =
 
 document.getElementById("prodImage").src = product.image;
 document.getElementById("prodImage").alt = product.name;
+document.getElementById("prodImage").width = 640;
+document.getElementById("prodImage").height = 480;
 document.getElementById("prodTitle").textContent = product.name;
 (function fillProdMeta() {
   const href = seller.href || (seller.slug ? ("/" + seller.slug) : null);
@@ -708,16 +695,10 @@ document.getElementById("addToCartBtn")?.remove();
 document.getElementById("productWishBtn")?.remove();
 
 document.getElementById("prodDesc").innerHTML =
-  "<h2>Vì sao nên mua " + esc(product.name) + " tại Vua Proxy?</h2>" +
-  "<p><strong>" + esc(product.name) + "</strong> tại Vua Proxy là gói proxy theo quốc gia, hỗ trợ HTTP/SOCKS5, giao tự động sau thanh toán và dùng được với trình duyệt antidetect.</p>" +
-  "<ul>" +
-  "<li>Chọn Type HTTP hoặc SOCKS5 khi đặt mua.</li>" +
-  "<li>Bảo hành 1 đổi 1 trọn thời hạn nếu lỗi từ nhà cung cấp.</li>" +
-  "<li>Hỗ trợ kỹ thuật nhanh qua chat 8h–22h hàng ngày.</li>" +
-  "<li>Hoàn tiền 100% nếu không giao được trong thời gian cam kết.</li>" +
-  "</ul>" +
-  "<h2>Hướng dẫn nhận proxy &amp; bảo hành</h2>" +
-  "<p>Sau khi đặt hàng thành công, hệ thống giao " + esc(product.name) + " vào đơn hàng kèm host, port, user và password. Cần hỗ trợ thêm, đội ngũ CSKH Vua Proxy sẵn sàng qua chat trên website.</p>";
+  (typeof VUAPROXY_productCopy === "function"
+    ? VUAPROXY_productCopy(product).html
+    : ("<h2>Vì sao nên mua " + esc(product.name) + " tại Vua Proxy?</h2>" +
+      "<p><strong>" + esc(product.name) + "</strong> tại Vua Proxy là gói proxy theo quốc gia, hỗ trợ HTTP/SOCKS5, giao tự động sau thanh toán và dùng được với trình duyệt antidetect.</p>"));
 
 document.getElementById("prodFaq").innerHTML =
   "<h2>Câu hỏi thường gặp</h2>" +
@@ -760,8 +741,8 @@ document.getElementById("relatedGrid").innerHTML =
     '<aside class="product-seller-bar" aria-label="Người bán">' +
     '<div class="product-seller-bar-main">' +
     (href
-      ? '<a class="product-seller-bar-avatar" href="' + esc(href) + '"><img src="' + esc(avatar) + '" alt="' + esc(shopName) + '"></a>'
-      : '<span class="product-seller-bar-avatar"><img src="' + esc(avatar) + '" alt="' + esc(shopName) + '"></span>') +
+      ? '<a class="product-seller-bar-avatar" href="' + esc(href) + '"><img src="' + esc(avatar) + '" alt="' + esc(shopName) + '" width="48" height="48"></a>'
+      : '<span class="product-seller-bar-avatar"><img src="' + esc(avatar) + '" alt="' + esc(shopName) + '" width="48" height="48"></span>') +
     '<div class="product-seller-bar-info">' +
     '<div class="product-seller-bar-name-row">' +
     (href
@@ -802,7 +783,7 @@ document.getElementById("relatedGrid").innerHTML =
 
   document.getElementById("prodSeller").innerHTML =
     '<div class="product-seller-head">' +
-    '<img class="product-seller-avatar" src="' + esc(avatar) + '" alt="' + esc(shopName) + '">' +
+    '<img class="product-seller-avatar" src="' + esc(avatar) + '" alt="' + esc(shopName) + '" width="72" height="72">' +
     "<div><h2>Giới thiệu " + esc(shopName) + "</h2>" +
     '<p class="product-seller-sub">Cửa hàng chính thức của Vua Proxy · <span class="product-seller-verified-inline">Giao dịch đã xác minh</span></p></div></div>' +
     "<p>" + nameHtml + " " + esc(introFocus) +

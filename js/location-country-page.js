@@ -490,7 +490,7 @@
         '<span class="lcp-chat-bubble">Xin chào, cần hỗ trợ proxy ' + cc + "?</span>" +
         "</div>" +
         '<div class="lcp-support-row is-me">' +
-        '<span class="lcp-chat-bubble is-me"><span class="lcp-online-dot"></span>Online 24/7 ✓</span>' +
+        '<span class="lcp-chat-bubble is-me"><span class="lcp-online-dot"></span>Online 08:00–22:00 ✓</span>' +
         "</div></div>" +
         '<div class="lcp-support-side">' +
         "<div><b>User A</b><em>24 chats</em></div>" +
@@ -606,7 +606,7 @@
     { name: "Hoàng Minh Đức", handle: "@duc.buyer", avatar: "/images/reviews/avt08.jpg?v=vn1", text: "Trước dùng chỗ đắt hơn mà không bằng. Gói 30 ngày hợp lý, IP riêng, website chọn quốc gia rõ — chuyển sang Vua Proxy rất đáng." },
     { name: "Trương Hải Yến", handle: "@yen.perf", avatar: "/images/reviews/avt04.jpg?v=vn1", text: "Dùng cho chiến dịch performance hơn nửa năm. Static DE/FR ổn định, bảo hành minh bạch — team yên tâm mở rộng." },
     { name: "Nguyễn Văn Khải", handle: "@khai.shop", avatar: "/images/reviews/avt09.jpg?v=vn1", text: "Tối ưu cả chi phí lẫn hiệu quả. Giao hàng tự động, uptime tốt, gói rõ ràng — gắn bó lâu dài cho shop." },
-    { name: "Phương Thảo", handle: "@thaoproxy", avatar: "/images/reviews/avt10.jpg?v=vn1", text: "Giá bán lại hời, support 24/7 nhiệt tình. Proxy residential xoay scale account ổn, ít die." },
+    { name: "Phương Thảo", handle: "@thaoproxy", avatar: "/images/reviews/avt10.jpg?v=vn1", text: "Giá bán lại hời, support 08:00–22:00 nhiệt tình. Proxy residential xoay scale account ổn, ít die." },
     { name: "Hữu Dũng", handle: "@dung.proxy", avatar: "/images/reviews/avt11.jpg?v=vn1", text: "Chuyển sang vì giá tốt mà vẫn sạch. Chạy ads + tool không nghẽn. Support hiểu vấn đề nhanh." },
     { name: "Thanh Hà", handle: "@thanhha.proxy", avatar: "/images/reviews/avt12.jpg?v=vn1", text: "Giá hợp lý mà chất lượng đảm bảo. IP US/UK sạch, gắn antidetect mượt. Support chuyên nghiệp — đáng gắn bó lâu dài." }
   ];
@@ -648,6 +648,67 @@
     });
   }
 
+  function countryMarketNote(country, name, nameEn, code, ips) {
+    const region = String(country.region || "").toLowerCase();
+    let market = "thị trường quốc tế";
+    let task = "kiểm tra giá, quảng cáo và nội dung chỉ hiện đúng quốc gia";
+    if (region === "asia") {
+      market = "châu Á";
+      task = "xem sàn thương mại, giá nội địa và quảng cáo theo ngôn ngữ địa phương";
+    } else if (region === "europe") {
+      market = "châu Âu";
+      task = "đối chiếu cửa hàng, phí vận chuyển và kết quả tìm kiếm theo từng nước";
+    } else if (region === "america") {
+      market = "châu Mỹ";
+      task = "chạy ads, affiliate và nghiên cứu thị trường cần hồ sơ khớp quốc gia tài khoản";
+    } else if (region === "africa") {
+      market = "châu Phi";
+      task = "truy cập dịch vụ và bảng giá theo đúng quốc gia, không đi vòng qua IP khu vực khác";
+    } else if (region === "oceania") {
+      market = "châu Đại Dương";
+      task = "kiểm tra website và chiến dịch mà độ trễ cùng vị trí địa lý làm lệch kết quả";
+    }
+    const slug = country.slug || country.code;
+    return (
+      "<p>Proxy " + name + " gắn mã quốc gia <strong>" + code + "</strong>, thuộc nhóm " + market +
+      ". Pool hiện khoảng <strong>" + ips + " IP</strong>. Người mua tại Việt Nam thường dùng IP " +
+      nameEn + " khi cần " + task + ".</p>" +
+      "<p>Trang này liên kết trực tiếp tới từng gói đang bán của " + name +
+      ": dân cư tĩnh Private, datacenter, gói 100 proxy dân cư và gói 100 proxy datacenter. " +
+      "Chọn đúng gói rồi đặt mua; hỗ trợ kỹ thuật qua chat từ 08:00 đến 22:00. " +
+      '<a href="/tat-ca-khu-vuc/' + slug + '#lcpProductLinks">Xem danh sách gói ' + name + "</a>.</p>"
+    );
+  }
+
+  function renderProductLinks(country) {
+    const host = document.getElementById("lcp-packages");
+    if (!host || !country) return;
+    const name = country.nameVi || country.name || String(country.code || "").toUpperCase();
+    const list = (window.RAW_PRODUCTS || []).filter(function (p) {
+      return p && p.countryCode === country.code && p.active !== false;
+    });
+    let nav = document.getElementById("lcpProductLinks");
+    if (!nav) {
+      nav = document.createElement("nav");
+      nav.id = "lcpProductLinks";
+      nav.className = "lcp-product-links";
+      nav.setAttribute("aria-label", "Gói proxy " + name);
+      const box = host.querySelector(".container") || host;
+      box.appendChild(nav);
+    }
+    if (!list.length) {
+      nav.innerHTML = "";
+      return;
+    }
+    nav.innerHTML =
+      "<h2>Gói proxy " + name + " đang bán</h2><ul>" +
+      list.map(function (p) {
+        const href = typeof productHref === "function" ? productHref(p) : ("/tat-ca-san-pham/" + p.slug + "-" + p.id);
+        return '<li><a href="' + href + '">' + String(p.name || href).replace(/</g, "") + "</a></li>";
+      }).join("") +
+      "</ul>";
+  }
+
   function seoContent(country) {
     const name = country.nameVi || country.name;
     const nameEn = country.name || name;
@@ -681,6 +742,10 @@
           "<li><strong>Bảo mật phiên:</strong> tách IP thật, giảm lộ vị trí khi dùng tool hoặc trình duyệt giả lập.</li>" +
           "<li><strong>Kiểm thử sản phẩm:</strong> mô phỏng truy cập từ " + name + " trước khi ra mắt thị trường.</li>" +
           "</ul>"
+      },
+      {
+        h2: "Proxy " + name + " phù hợp thị trường nào?",
+        body: countryMarketNote(country, name, nameEn, code, ips)
       },
       {
         h2: "Nên mua Proxy " + name + " ở đâu?",
@@ -843,6 +908,7 @@
       grid.innerHTML = packageDefs(country).map(function (p) { return formCardHtml(p, country); }).join("");
       wireForms();
     }
+    renderProductLinks(country);
     renderWhy(country);
     renderReviews();
     renderSeo(country);

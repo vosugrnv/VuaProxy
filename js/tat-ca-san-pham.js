@@ -444,16 +444,88 @@ function renderReviews(){
   renderReviewPagination(totalPages);
 }
 
+function listingCanonicalUrl(){
+  const origin = "https://www.vuaproxy.cloud";
+  if(searchQuery) return origin + "/tat-ca-san-pham";
+  return origin + catHref(activeSlug);
+}
+
+function applyListingSeo(){
+  const c = catalog();
+  const title = searchQuery
+    ? `Kết quả cho “${searchQuery}” | Vua Proxy`
+    : (c.kind === "parent" && c.seoTitle)
+      ? ( /Vua Proxy/.test(c.seoTitle) ? c.seoTitle : c.seoTitle + " | Vua Proxy")
+      : (c.kind === "child")
+        ? `Mua ${c.title} giá rẻ | Vua Proxy`
+        : `${c.title} | Vua Proxy`;
+  document.title = title;
+  const canonical = listingCanonicalUrl();
+  let link = document.querySelector('link[rel="canonical"]');
+  if(!link){
+    link = document.createElement("link");
+    link.rel = "canonical";
+    document.head.appendChild(link);
+  }
+  link.href = canonical;
+  const setMeta = (attr, key, value) => {
+    let el = document.querySelector(`meta[${attr}="${key}"]`);
+    if(!el){
+      el = document.createElement("meta");
+      el.setAttribute(attr, key);
+      document.head.appendChild(el);
+    }
+    el.setAttribute("content", value);
+  };
+  setMeta("property", "og:url", canonical);
+  setMeta("property", "og:title", title);
+  setMeta("name", "twitter:title", title);
+
+  const crumbs = [{ name: "Trang chủ", url: "https://www.vuaproxy.cloud/" }];
+  if(searchQuery){
+    crumbs.push({ name: "Tất cả Proxy", url: "https://www.vuaproxy.cloud/tat-ca-san-pham" });
+    crumbs.push({ name: title.replace(/ \| Vua Proxy$/, ""), url: canonical });
+  } else if(c.slug === "all"){
+    crumbs.push({ name: "Tất cả Proxy", url: canonical });
+  } else if(c.kind === "parent"){
+    crumbs.push({ name: "Tất cả Proxy", url: "https://www.vuaproxy.cloud/tat-ca-san-pham" });
+    crumbs.push({ name: c.title, url: canonical });
+  } else {
+    crumbs.push({ name: "Tất cả Proxy", url: "https://www.vuaproxy.cloud/tat-ca-san-pham" });
+    if(c.parentSlug && c.parentSlug !== "proxy"){
+      crumbs.push({
+        name: c.parentTitle || "Danh mục",
+        url: "https://www.vuaproxy.cloud" + catHref(c.parentSlug)
+      });
+    }
+    crumbs.push({ name: c.title, url: canonical });
+  }
+  let ld = document.getElementById("listingBreadcrumbJsonLd");
+  if(!ld){
+    ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.id = "listingBreadcrumbJsonLd";
+    document.head.appendChild(ld);
+  }
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: item.url
+    }))
+  });
+}
+
 function renderIntroFaqReviews(){
   const c = catalog();
   const title = searchQuery
     ? `Kết quả cho “${searchQuery}”`
     : c.title;
   document.getElementById("pageTitle").textContent = title;
-  if(searchQuery) document.title = `${title} | Vua Proxy`;
-  else if(c.kind === "parent" && c.seoTitle) document.title = c.seoTitle;
-  else if(c.kind === "child") document.title = `Mua ${c.title} giá rẻ | Vua Proxy`;
-  else document.title = `${title} | Vua Proxy`;
+  applyListingSeo();
 
   let crumb = `<a href="/">Trang chủ</a><span class="sep">›</span>`;
   if(searchQuery){
@@ -464,7 +536,7 @@ function renderIntroFaqReviews(){
     crumb += `<a href="/tat-ca-san-pham">Tất cả Proxy</a><span class="sep">›</span><span class="current">${c.title}</span>`;
   } else {
     crumb += `<a href="/tat-ca-san-pham">Tất cả Proxy</a><span class="sep">›</span>`;
-    if(c.parentSlug){
+    if(c.parentSlug && c.parentSlug !== "proxy"){
       crumb += `<a href="${catHref(c.parentSlug)}">${c.parentTitle || "Danh mục"}</a><span class="sep">›</span>`;
     }
     crumb += `<span class="current">${c.title}</span>`;

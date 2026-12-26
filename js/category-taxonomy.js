@@ -1033,21 +1033,21 @@ const CATEGORY_TAXONOMY = {
       slug: "proxy-datacenter",
       title: "Proxy Datacenter",
       panelTitle: "PROXIES DATACENTER IPV4 PRIVATE",
-      href: "/tat-ca-khu-vuc",
+      href: "/tat-ca-san-pham/proxy/proxy-datacenter",
       regionKeys: ["chau-a", "chau-au", "chau-my", "chau-phi", "chau-dai-duong", "proxy-mmo"]
     },
     {
       slug: "proxy-dan-cu",
       title: "Proxy Dân cư",
       panelTitle: "PROXIES RESIDENTIAL IPV4",
-      href: "/tat-ca-khu-vuc",
+      href: "/tat-ca-san-pham/proxy/proxy-dan-cu",
       regionKeys: ["chau-a", "chau-au", "chau-my", "chau-phi", "chau-dai-duong", "proxy-mmo"]
     },
     {
       slug: "proxy-dan-cu-viet-nam",
       title: "Proxy dân cư Việt Nam",
       panelTitle: "PROXY DÂN CƯ VIỆT NAM",
-      href: "/tat-ca-khu-vuc/proxy-viet-nam",
+      href: "/tat-ca-san-pham/proxy/proxy-dan-cu-viet-nam",
       regionKeys: ["vn-tinh", "proxy-mmo"],
       customRegions: {
         "vn-tinh": {
