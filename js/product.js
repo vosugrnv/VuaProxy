@@ -91,7 +91,7 @@ function sellerJoinText(s) {
 }
 function sellerAvatar(s) {
   if (typeof shopAvatarUrl === "function") return shopAvatarUrl(s);
-  const raw = s.avatar || (s.slug ? ("/images/shops/" + s.slug + ".svg") : "/images/logo-vuaproxy.png?v=20260915logo1");
+  const raw = s.avatar || (s.slug ? ("/images/shops/" + s.slug + ".svg") : "/images/logo-vuaproxy.webp?v=20261225");
   return typeof absAssetUrl === "function" ? absAssetUrl(raw) : raw;
 }
 
@@ -593,15 +593,7 @@ function productCategoryNavTags(p, info){
     return cs === info.slug || c.slug === info.slug;
   });
 
-  const popularByParent = {
-    "tai-khoan-cong-cu-ai": [
-      "capcut","canva","chatgpt","adobe","zoom","spotify","netflix","youtube",
-      "cursor","midjourney","figma","gemini","claude","expressvpn","tiktok",
-      "office","microsoft","grammarly","notion"
-    ],
-    "game": ["steam","discord","nitro-discord"],
-    "khoa-hoc": []
-  };
+  const popularByParent = {};
   const popular = popularByParent[info.parentSlug] || [];
 
   function childHref(c){
@@ -637,23 +629,13 @@ function productCategoryNavTags(p, info){
     });
   }
 
-  // Cross-parent discovery when still thin (e.g. game/khoa-hoc with few siblings)
+  // Bổ sung liên kết proxy khi còn ít mục
   if(tags.length < 6){
-    const extras = [
-      { title: "Capcut", href: "/tat-ca-san-pham/tai-khoan-cong-cu-ai/capcut" },
-      { title: "Canva", href: "/tat-ca-san-pham/tai-khoan-cong-cu-ai/canva" },
-      { title: "ChatGPT", href: "/tat-ca-san-pham/tai-khoan-cong-cu-ai/chatgpt" },
-      { title: "Netflix", href: "/tat-ca-san-pham/tai-khoan-cong-cu-ai/netflix" },
-      { title: "Spotify", href: "/tat-ca-san-pham/tai-khoan-cong-cu-ai/spotify" },
-      { title: "Zoom", href: "/tat-ca-san-pham/tai-khoan-cong-cu-ai/zoom" },
-      { title: "Adobe", href: "/tat-ca-san-pham/tai-khoan-cong-cu-ai/adobe" },
-      { title: "Game", href: "/tat-ca-san-pham/game" },
-      { title: "Khóa học", href: "/tat-ca-san-pham/khoa-hoc" }
-    ];
-    extras.forEach(function(t){
-      if(tags.length >= 10) return;
-      add(t.title, t.href, false);
-    });
+    [
+      { title: "Proxy Dân cư", href: "/tat-ca-san-pham/proxy/proxy-dan-cu" },
+      { title: "Proxy Datacenter", href: "/tat-ca-san-pham/proxy/proxy-datacenter" },
+      { title: "Proxy theo quốc gia", href: "/tat-ca-khu-vuc" }
+    ].forEach(function(t){ if(tags.length < 10) add(t.title, t.href, false); });
   }
 
   return tags.slice(0, 10);
@@ -823,7 +805,7 @@ document.getElementById("relatedGrid").innerHTML =
     '<div class="product-seller-head">' +
     '<img class="product-seller-avatar" src="' + esc(avatar) + '" alt="' + esc(shopName) + '">' +
     "<div><h2>Giới thiệu " + esc(shopName) + "</h2>" +
-    '<p class="product-seller-sub">Gian hàng trên Vua Proxy · <span class="product-seller-verified-inline">Giao dịch đã xác minh</span></p></div></div>' +
+    '<p class="product-seller-sub">Cửa hàng chính thức của Vua Proxy · <span class="product-seller-verified-inline">Giao dịch đã xác minh</span></p></div></div>' +
     "<p>" + nameHtml + " " + esc(introFocus) +
     ". Đang bán <strong>" + esc(product.name) +
     "</strong> — giao tự động, bảo hành rõ ràng, hỗ trợ nhanh trên website.</p>" +

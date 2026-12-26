@@ -21,7 +21,7 @@ jobs:
 
           tar -czf /tmp/vuaproxy-site.tar.gz \
             --exclude=./.git --exclude=./.github --exclude=./.vercel \
-            --exclude=./api/node_modules --exclude=./node_modules --exclude=./scripts \
+            --exclude=./api/node_modules --exclude=./node_modules --exclude=./scripts --exclude=./vi \
             --exclude='./api/.env*' --exclude='*.bak' --exclude='*.bak_*' .
 
           $SCP /tmp/vuaproxy-site.tar.gz "root@$DEST:/tmp/vuaproxy-site.tar.gz"

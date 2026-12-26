@@ -91,6 +91,21 @@ CREATE INDEX IF NOT EXISTS idx_stock_order ON stock_items(order_id)
   WHERE order_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_stock_shop ON stock_items(shop_token, product_id, status);
 
+-- Bảo hành: gửi lại tồn kho, mã {public_code}-BH{n}
+CREATE TABLE IF NOT EXISTS order_warranties (
+  id BIGSERIAL PRIMARY KEY,
+  order_id UUID NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  warranty_code TEXT NOT NULL UNIQUE,
+  seq INT NOT NULL CHECK (seq >= 1),
+  items_json JSONB NOT NULL DEFAULT '[]'::jsonb,
+  delivery_payload JSONB NOT NULL DEFAULT '[]'::jsonb,
+  delivery_note TEXT NOT NULL DEFAULT '',
+  created_by UUID REFERENCES users(id),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (order_id, seq)
+);
+CREATE INDEX IF NOT EXISTS idx_order_warranties_order ON order_warranties(order_id, seq DESC);
+
 -- Chat (support sàn vs từng shop) — admin theo dõi được từng phòng
 CREATE TABLE IF NOT EXISTS chat_messages (
   id BIGSERIAL PRIMARY KEY,

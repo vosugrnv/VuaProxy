@@ -198,11 +198,74 @@ async function main() {
   await pool.query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment_link_id TEXT`);
   await pool.query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS checkout_url TEXT`);
   await pool.query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS qr_code TEXT`);
+  await pool.query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS octoprox_project_id TEXT`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS vpn_pool_settings (
+      id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+      advertise_host TEXT NOT NULL DEFAULT '127.0.0.1',
+      port_start INT NOT NULL DEFAULT 8284
+    )`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS vpn_sources (
+      id BIGSERIAL PRIMARY KEY,
+      provider TEXT NOT NULL,
+      username TEXT NOT NULL DEFAULT '',
+      secret TEXT NOT NULL DEFAULT '',
+      slots INT NOT NULL DEFAULT 10 CHECK (slots >= 1 AND slots <= 10),
+      countries TEXT NOT NULL DEFAULT '',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS built_proxies (
+      id BIGSERIAL PRIMARY KEY,
+      source_id BIGINT REFERENCES vpn_sources(id) ON DELETE CASCADE,
+      provider TEXT NOT NULL,
+      label TEXT NOT NULL,
+      listen_host TEXT NOT NULL,
+      listen_port INT NOT NULL,
+      proxy_user TEXT NOT NULL DEFAULT '',
+      proxy_pass TEXT NOT NULL DEFAULT '',
+      exit_ip TEXT NOT NULL DEFAULT '',
+      location TEXT NOT NULL DEFAULT '',
+      country_code TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'building'
+        CHECK (status IN ('building','up','down','assigned')),
+      order_id UUID,
+      container_name TEXT NOT NULL DEFAULT '',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )`);
+  await pool.query(
+    `CREATE INDEX IF NOT EXISTS idx_built_proxies_country ON built_proxies(country_code, status, id)`
+  );
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS vpn_pool_logs (
+      id BIGSERIAL PRIMARY KEY,
+      level TEXT NOT NULL DEFAULT 'info',
+      message TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )`);
   await pool.query(
     `CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_payos_code ON orders(payos_order_code) WHERE payos_order_code IS NOT NULL`
   );
   await pool.query(
     `CREATE INDEX IF NOT EXISTS idx_orders_guest_token ON orders(guest_token) WHERE guest_token IS NOT NULL`
+  );
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS order_warranties (
+      id BIGSERIAL PRIMARY KEY,
+      order_id UUID NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+      warranty_code TEXT NOT NULL UNIQUE,
+      seq INT NOT NULL CHECK (seq >= 1),
+      items_json JSONB NOT NULL DEFAULT '[]'::jsonb,
+      delivery_payload JSONB NOT NULL DEFAULT '[]'::jsonb,
+      delivery_note TEXT NOT NULL DEFAULT '',
+      created_by UUID REFERENCES users(id),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE (order_id, seq)
+    )`);
+  await pool.query(
+    `CREATE INDEX IF NOT EXISTS idx_order_warranties_order ON order_warranties(order_id, seq DESC)`
   );
 
   console.log("Migration OK");

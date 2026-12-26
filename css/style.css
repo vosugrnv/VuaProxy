@@ -1100,7 +1100,7 @@ a.cart-btn,
   padding:10px;border-radius:14px;background:#fff;border:1px solid #eef0f4;
 }
 .hero-focus-ic{width:48px;height:48px;object-fit:contain;border-radius:12px}
-.hero-focus h3{margin:0;font-size:14px;font-weight:800;color:#0f172a;letter-spacing:-.02em}
+.hero-focus h2{margin:0;font-size:14px;font-weight:800;color:#0f172a;letter-spacing:-.02em}
 .hero-focus p{margin:0;font-size:11px;line-height:1.45;color:#64748b;flex:1}
 .hero-panel-cta{
   display:inline-flex;align-items:center;justify-content:center;
@@ -1265,7 +1265,7 @@ a.cart-btn,
   .hero-pkg strong,.hero-region strong{font-size:9.5px}
   .hero-pkg span,.hero-region span{font-size:8.5px}
   .hero-pkg img{width:28px;height:28px}
-  .hero-focus h3{font-size:13px}
+  .hero-focus h2{font-size:13px}
   .hero-focus p{font-size:10px}
   .hero-float--chart{width:64px;height:64px;top:-8%;left:-4%}
   .hero-float--check{right:-4%;padding:8px 12px}

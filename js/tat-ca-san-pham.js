@@ -1,58 +1,35 @@
-/* Tất cả sản phẩm — 3 danh mục cha + toàn bộ danh mục con (leaf CSV) */
+/* Tất cả Proxy — 3 danh mục cha + toàn bộ danh mục con (leaf CSV) */
 /* productTypeLabels / GENERIC_CAT: js/category-labels.js */
 
 const SHARED_INTRO_HTML = `
-  <h2>Tài khoản AI là gì?</h2>
-  <p>Tài khoản AI là các gói truy cập phần mềm hoặc dịch vụ trí tuệ nhân tạo (ChatGPT, Claude, Gemini, Midjourney, CapCut…), thường được giao dưới dạng đăng nhập, nâng cấp chính chủ hoặc chia sẻ theo cam kết của từng gian hàng. Bạn dùng để viết content, thiết kế, chỉnh video, nghiên cứu hoặc hỗ trợ công việc mà không cần đăng ký gói gốc với giá cao.</p>
-  <h2>Tại sao nên mua hàng trên Vua Proxy</h2>
-  <p>Vua Proxy là sàn kết nối nhiều người bán sản phẩm số: so sánh giá nhanh, thanh toán trên hệ thống, giao nhận qua đơn hàng và theo dõi trạng thái rõ ràng. Mọi trao đổi bảo hành nên thực hiện trên đơn để được hỗ trợ đúng quy trình.</p>
-  <p>Mỗi gian hàng có giá và chính sách bảo hành riêng. Đọc mô tả trước khi đặt đơn; yêu cầu bảo hành trên sàn để được bảo vệ.</p>
+  <h2>Proxy là gì?</h2>
+  <p>Proxy là máy chủ trung gian giúp kết nối của bạn đi ra bằng một địa chỉ IP khác. Vua Proxy cung cấp proxy dân cư tĩnh, proxy datacenter và gói 100 proxy theo quốc gia, hỗ trợ HTTP và SOCKS5.</p>
+  <h2>Tại sao nên mua proxy tại Vua Proxy</h2>
+  <p>Chọn đúng quốc gia và số ngày cần dùng, thanh toán trên hệ thống, nhận proxy tự động và theo dõi trạng thái đơn rõ ràng.</p>
+  <p>Mỗi gói có giá và điều kiện bảo hành riêng. Đọc mô tả trước khi đặt đơn.</p>
 `;
 
 const SHARED_FAQS = [
-  {
-    q: "Cách đặt hàng trên Vua Proxy như thế nào?",
-    a: "Chọn sản phẩm → chọn gói phù hợp → nhấn mua/thanh toán trên trang. Sau khi thanh toán thành công, theo dõi đơn hàng và nhận thông tin bàn giao theo hướng dẫn của shop (thường qua email hoặc tin nhắn trên đơn)."
-  },
-  {
-    q: "Sau khi thanh toán bao lâu thì nhận được tài khoản?",
-    a: "Phần lớn đơn được giao trong vài phút đến vài giờ tùy shop và loại gói. Thời gian cụ thể ghi trong mô tả sản phẩm; nếu quá hạn cam kết, hãy nhắn shop trên đơn hàng."
-  },
-  {
-    q: "Đơn hàng có vấn đề thì phải làm sao?",
-    a: "Liên hệ trực tiếp shop trên đơn hàng để được hỗ trợ bảo hành hoặc đổi/cấp lại theo chính sách đã công bố. Ưu tiên xử lý trên sàn, không chuyển giao dịch ra ngoài để tránh mất bảo vệ."
-  },
-  {
-    q: "Bảo hành được tính thế nào?",
-    a: "Mỗi gian hàng tự quy định thời hạn và điều kiện bảo hành trên trang sản phẩm. Đọc kỹ trước khi mua; khi lỗi phát sinh trong hạn, mở yêu cầu bảo hành trên đơn và cung cấp bằng chứng theo hướng dẫn shop."
-  },
-  {
-    q: "Làm sao gửi đánh giá sau khi mua?",
-    a: "Vào mục đơn hàng đã hoàn tất, chọn sản phẩm và gửi đánh giá theo số sao kèm nhận xét. Đánh giá trung thực giúp người mua khác tham khảo và giúp shop cải thiện dịch vụ."
-  },
-  {
-    q: "Có thể hủy đơn hoặc hoàn tiền không?",
-    a: "Tùy trạng thái đơn và chính sách shop. Nếu chưa nhận hàng hoặc hàng không đúng mô tả, liên hệ shop trên đơn ngay; trường hợp không thống nhất được, dùng kênh hỗ trợ/khiếu nại trên sàn theo quy trình Vua Proxy."
-  }
+  { q: "Cách đặt proxy trên Vua Proxy như thế nào?", a: "Chọn quốc gia, chọn gói, số ngày, số lượng và giao thức, rồi thanh toán trên trang. Sau khi thanh toán thành công, theo dõi đơn hàng để nhận thông tin proxy." },
+  { q: "Sau khi thanh toán bao lâu thì nhận được proxy?", a: "Hệ thống giao tự động trong khoảng 1 phút sau khi thanh toán thành công." },
+  { q: "Proxy có lỗi thì phải làm sao?", a: "Mở đơn hàng và liên hệ hỗ trợ Vua Proxy kèm ảnh chụp lỗi để được xử lý theo chính sách bảo hành." },
+  { q: "Bảo hành được tính thế nào?", a: "Bảo hành trong thời hạn gói đã mua, theo điều kiện của từng loại gói." },
+  { q: "Có thể hủy đơn hoặc hoàn tiền không?", a: "Tùy trạng thái đơn. Xem chính sách Bảo hành và hoàn tiền, hoặc liên hệ hỗ trợ." }
 ];
 
 function leafIntro(title){
   return `
-      <h2>Tài khoản AI là gì?</h2>
-      <p>Tài khoản AI / sản phẩm số thuộc nhóm <strong>${title}</strong> là các gói truy cập phần mềm hoặc dịch vụ số do gian hàng cung cấp trên Vua Proxy — giao nhận theo cam kết trên trang sản phẩm (đăng nhập, nâng cấp chính chủ, key kích hoạt…).</p>
-      <h2>Tại sao nên mua hàng trên Vua Proxy</h2>
-      <p>Mua ${title} trên Vua Proxy giúp bạn so sánh nhiều shop, thanh toán an toàn trên sàn và yêu cầu hỗ trợ ngay trên đơn hàng khi cần.</p>
-      <p>Mỗi gian hàng có giá và chính sách bảo hành riêng. Đọc mô tả trước khi đặt đơn; yêu cầu bảo hành trên sàn để được bảo vệ.</p>
+      <h2>${title}</h2>
+      <p>Các gói thuộc nhóm <strong>${title}</strong> tại Vua Proxy, giao tự động, hỗ trợ HTTP và SOCKS5.</p>
+      <p>Mỗi gói có giá và điều kiện bảo hành riêng. Đọc mô tả trước khi đặt đơn.</p>
     `;
 }
 
 function parentIntro(title, note){
   return `
       <h2>${title}</h2>
-      <p>${note || `Danh mục ${title} trên Vua Proxy gom các sản phẩm số liên quan để bạn lọc nhanh theo nhu cầu.`}</p>
-      <p>Chọn danh mục con bên trái (CapCut, ChatGPT, Netflix…) hoặc xem toàn bộ sản phẩm trong nhóm này. So sánh giá nhiều shop, thanh toán trên sàn và yêu cầu bảo hành trên đơn hàng.</p>
-      <h2>Tại sao nên mua hàng trên Vua Proxy</h2>
-      <p>Vua Proxy kết nối nhiều người bán: giá rõ, giao nhận theo cam kết từng gian hàng, hỗ trợ trên đơn để được bảo vệ.</p>
+      <p>${note || `Danh mục ${title} tại Vua Proxy gom các gói proxy liên quan để bạn lọc nhanh theo nhu cầu.`}</p>
+      <p>Chọn danh mục con bên trái hoặc xem toàn bộ gói trong nhóm này.</p>
     `;
 }
 
@@ -73,6 +50,13 @@ function buildLeafCounts(){
   return counts;
 }
 
+/* cats của sản phẩm là mã (dc-single, us…) nên lọc 3 nhóm proxy theo tên */
+const PROXY_LEAF_MATCH = {
+  "proxy-datacenter": p => /datacenter/i.test(p.name),
+  "proxy-dan-cu": p => /dân cư/i.test(p.name),
+  "proxy-dan-cu-viet-nam": p => /dân cư/i.test(p.name) && p.countryCode === "vn"
+};
+
 function buildCatalog(){
   const counts = buildLeafCounts();
   const tax = (typeof CATEGORY_TAXONOMY !== "undefined" && CATEGORY_TAXONOMY.parents) || [];
@@ -83,7 +67,7 @@ function buildCatalog(){
   const all = {
     slug: "all",
     kind: "all",
-    title: "Tất cả sản phẩm",
+    title: "Tất cả Proxy",
     match: () => true,
     count: RAW_PRODUCTS.length,
     introHtml: SHARED_INTRO_HTML,
@@ -113,7 +97,8 @@ function buildCatalog(){
       claimedKeys.add(key);
       childKeys.add(key);
 
-      const count = info ? info.count : 0;
+      const byName = PROXY_LEAF_MATCH[slug];
+      const count = byName ? RAW_PRODUCTS.filter(byName).length : (info ? info.count : 0);
       const entry = {
         slug,
         kind: "child",
@@ -121,7 +106,7 @@ function buildCatalog(){
         parentTitle: parent.title,
         title,
         count,
-        match: p => productTypeLabels(p).some(l => l.toLowerCase() === key),
+        match: byName || (p => productTypeLabels(p).some(l => l.toLowerCase() === key)),
         introHtml: leafIntro(title),
         faqs: SHARED_FAQS
       };
@@ -163,15 +148,16 @@ function buildCatalog(){
       if(!catalogBySlug.has(entry.slug)) catalogBySlug.set(entry.slug, entry);
     }
 
+    const inParent = p => parent.slug === "proxy" ||
+      productTypeLabels(p).some(l => childKeys.has(l.toLowerCase()));
+
     const parentEntry = {
       slug: parent.slug,
       kind: "parent",
       title: parent.title,
       seoTitle: parent.seoTitle,
-      count: RAW_PRODUCTS.filter(p =>
-        productTypeLabels(p).some(l => childKeys.has(l.toLowerCase()))
-      ).length,
-      match: p => productTypeLabels(p).some(l => childKeys.has(l.toLowerCase())),
+      count: RAW_PRODUCTS.filter(inParent).length,
+      match: inParent,
       introHtml: parentIntro(parent.title, parent.note),
       faqs: SHARED_FAQS
     };
@@ -193,41 +179,7 @@ function buildCatalog(){
 
 const CATALOG = buildCatalog();
 
-const REVIEW_NAMES = [
-  "Nguyễn Minh Anh","Trần Hoàng Long","Lê Thu Hà","Phạm Đức Huy","Hoàng Nhật Nam",
-  "Vũ Thanh Trúc","Đỗ Quang Vinh","Bùi Mỹ Linh","Ngô Hải Đăng","Phan Khánh Vy",
-  "Đặng Gia Bảo","Lý Thuỳ Dương","Mai Anh Tuấn","Tô Bảo Ngọc","Chu Minh Khang"
-];
-const REVIEW_TEXTS = [
-  "Đặt hàng xong vài phút là nhận tài khoản, shop hướng dẫn rõ ràng.",
-  "Thanh toán trên sàn yên tâm hơn mua ngoài. Acc dùng ổn định.",
-  "Có lỗi giữa kỳ, nhắn shop trên đơn là được đổi nhanh theo bảo hành.",
-  "Giá tốt, mô tả đúng. Nên đọc kỹ gói trước khi chọn.",
-  "Gửi đánh giá sau khi dùng 2 ngày — chất lượng ổn, sẽ mua lại.",
-  "Hỗ trợ chat trên đơn nhiệt tình, kích hoạt không khó.",
-  "Lần đầu mua hơi chờ nhưng cuối cùng nhận đủ đúng cam kết.",
-  "So với đăng ký gốc thì tiết kiệm nhiều, dùng cho công việc ổn.",
-  "Shop phản hồi bảo hành trong ngày, mình hài lòng.",
-  "Quy trình đặt hàng đơn giản: chọn gói → thanh toán → nhận bàn giao."
-];
-
-function buildReviewsPool(){
-  const list = [];
-  for(let i = 0; i < 48; i++){
-    const stars = i < 22 ? 5 : i < 34 ? 4 : i < 42 ? 3 : i < 46 ? 2 : 1;
-    const day = 1 + (i % 28);
-    const month = String(8 - Math.floor(i / 16)).padStart(2, "0");
-    list.push({
-      name: REVIEW_NAMES[i % REVIEW_NAMES.length],
-      stars,
-      date: `${String(day).padStart(2,"0")}-${month}-2026`,
-      text: REVIEW_TEXTS[i % REVIEW_TEXTS.length]
-    });
-  }
-  return list.sort((a, b) => b.stars - a.stars || b.date.localeCompare(a.date));
-}
-
-const ALL_LISTING_REVIEWS = buildReviewsPool();
+const ALL_LISTING_REVIEWS = []; /* chỉ hiện đánh giá thật từ người mua */
 const REVIEW_PAGE_SIZE = 5;
 let reviewStarFilter = 0;
 let reviewPage = 1;
@@ -329,7 +281,7 @@ function renderFilters(){
   let html = `
     <a href="${catHref("all")}"
        class="listing-filter-item listing-filter-all${activeSlug==="all" && !searchQuery?" is-active":""}">
-      <span>Tất cả sản phẩm</span>
+      <span>Tất cả Proxy</span>
       <span class="listing-filter-arrow">›</span>
     </a>`;
 
@@ -505,13 +457,13 @@ function renderIntroFaqReviews(){
 
   let crumb = `<a href="/">Trang chủ</a><span class="sep">›</span>`;
   if(searchQuery){
-    crumb += `<a href="/tat-ca-san-pham">Tất cả sản phẩm</a><span class="sep">›</span><span class="current">${title}</span>`;
+    crumb += `<a href="/tat-ca-san-pham">Tất cả Proxy</a><span class="sep">›</span><span class="current">${title}</span>`;
   } else if(c.slug === "all"){
-    crumb += `<span class="current">Tất cả sản phẩm</span>`;
+    crumb += `<span class="current">Tất cả Proxy</span>`;
   } else if(c.kind === "parent"){
-    crumb += `<a href="/tat-ca-san-pham">Tất cả sản phẩm</a><span class="sep">›</span><span class="current">${c.title}</span>`;
+    crumb += `<a href="/tat-ca-san-pham">Tất cả Proxy</a><span class="sep">›</span><span class="current">${c.title}</span>`;
   } else {
-    crumb += `<a href="/tat-ca-san-pham">Tất cả sản phẩm</a><span class="sep">›</span>`;
+    crumb += `<a href="/tat-ca-san-pham">Tất cả Proxy</a><span class="sep">›</span>`;
     if(c.parentSlug){
       crumb += `<a href="${catHref(c.parentSlug)}">${c.parentTitle || "Danh mục"}</a><span class="sep">›</span>`;
     }
@@ -546,3 +498,5 @@ function init(){
 }
 
 init();
+
+;document.querySelectorAll("[id*=review i], .listing-reviews").forEach(function (el) { if (el.tagName === "SECTION") el.hidden = true; });

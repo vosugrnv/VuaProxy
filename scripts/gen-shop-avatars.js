@@ -77,7 +77,7 @@ fs.writeFileSync(
     "function shopBySlug(slug){ if(!slug) return null; return VUAMMO_SHOPS.find(s => s.slug === String(slug)) || null; }\n" +
     "function shopByName(name){ if(!name) return null; const n=String(name).trim().toLowerCase(); return VUAMMO_SHOPS.find(s => s.name.toLowerCase()===n) || null; }\n" +
     "function shopHref(shop){ if(!shop) return '/shop'; return '/shop?token=' + encodeURIComponent(shop.token); }\n" +
-    "function shopAvatarUrl(shop){ if(!shop) return 'images/logo-vuammo.png'; return shop.avatar || ('images/shops/' + shop.slug + '.svg'); }\n" +
+    "function shopAvatarUrl(shop){ if(!shop) return 'images/logo-vuaproxy.webp?v=20260914brand2'; return shop.avatar || ('images/shops/' + shop.slug + '.svg'); }\n" +
     "function productsOfShop(shop){ if(!shop || typeof RAW_PRODUCTS === 'undefined') return []; return RAW_PRODUCTS.filter(p => p.sellerToken === shop.token || String(p.seller||'') === shop.name); }\n"
 );
 console.log("avatars", shops.length, "sample", shops[0].avatar, shops[1].avatar);

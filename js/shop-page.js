@@ -91,7 +91,7 @@
 
   function avatarOf(shop) {
     if (typeof shopAvatarUrl === "function") return shopAvatarUrl(shop);
-    const raw = shop.avatar || "/images/logo-vuaproxy.png?v=20260915logo1";
+    const raw = shop.avatar || "/images/logo-vuaproxy.webp?v=20261225";
     return typeof absAssetUrl === "function" ? absAssetUrl(raw) : (raw.charAt(0) === "/" || /^https?:/i.test(raw) ? raw : "/" + raw);
   }
 

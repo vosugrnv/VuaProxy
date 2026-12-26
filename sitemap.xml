@@ -16,21 +16,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.vuaproxy.cloud/chia-se?cat=huong-dan</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.vuaproxy.cloud/chia-se?cat=meo</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.vuaproxy.cloud/chia-se?cat=tin-tuc</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.vuaproxy.cloud/chia-se/huong-dan-dung-proxy-http-socks5</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -121,11 +106,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.vuaproxy.cloud/don-hang</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.vuaproxy.cloud/faqs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -157,11 +137,6 @@
   </url>
   <url>
     <loc>https://www.vuaproxy.cloud/nap-tien</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.vuaproxy.cloud/tai-khoan</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1126,17 +1101,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.vuaproxy.cloud/thanh-toan</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.vuaproxy.cloud/tin-nhan</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.vuaproxy.cloud/tin-nhan/vuaproxy</loc>
+    <loc>https://www.vuaproxy.cloud/check-proxy</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

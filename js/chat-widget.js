@@ -15,7 +15,7 @@
   const SUPPORT = {
     id: "vuammo_support",
     name: "Vua Proxy",
-    avatar: "/images/icon-vuaproxy.png?v=20260915logo1",
+    avatar: "/images/icon-vuaproxy.webp?v=20261225",
     subtitle: "Hỗ trợ đơn proxy · thường trả lời trong vài phút",
     hello: "",
     replies: []
@@ -86,14 +86,14 @@
   function shopModeFromEl(el) {
     const token = el.getAttribute("data-shop-token") || "";
     const name = el.getAttribute("data-shop-name") || "Shop";
-    const rawAvatar = el.getAttribute("data-shop-avatar") || "/images/logo-vuaproxy.png?v=20260915logo1";
+    const rawAvatar = el.getAttribute("data-shop-avatar") || "/images/logo-vuaproxy.webp?v=20261225";
     const avatar = typeof absAssetUrl === "function" ? absAssetUrl(rawAvatar) : (rawAvatar.charAt(0) === "/" || /^https?:/i.test(rawAvatar) ? rawAvatar : "/" + rawAvatar);
     const room = el.getAttribute("data-shop-room") || ("shop_" + (token || name));
     return {
       id: room,
       name: name,
       avatar: avatar,
-      subtitle: "Chat trực tiếp với shop · gian hàng trên Vua Proxy",
+      subtitle: "Chat trực tiếp với hỗ trợ Vua Proxy",
       hello: "",
       replies: []
     };

@@ -11,3 +11,4 @@ api/.env.*
 Thumbs.db
 
 .vercel
+.env*

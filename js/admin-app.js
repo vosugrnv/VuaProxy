@@ -652,7 +652,7 @@
     return (
       '<div class="adm-shell">' +
       '<aside class="adm-side">' +
-      '<div class="adm-brand"><img src="/images/logo-vuaproxy.png?v=20260915logo1" alt="Vua Proxy">' +
+      '<div class="adm-brand"><img src="/images/logo-vuaproxy.webp?v=20261225" alt="Vua Proxy">' +
       "<div><strong>Vua Proxy Admin</strong><span>Đơn proxy, ví, kho IP &amp; chat hỗ trợ</span></div></div>" +
       '<nav class="adm-nav">' +
       '<div class="adm-nav-label">Tổng quan</div>' +

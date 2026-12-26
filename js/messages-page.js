@@ -6,7 +6,7 @@
     channel: "support",
     shopToken: "",
     name: "Vua Proxy",
-    avatar: "/images/icon-vuaproxy.png?v=20260915logo1",
+    avatar: "/images/icon-vuaproxy.webp?v=20261225",
     subtitle: "Hỗ trợ sàn · thường trả lời trong vài phút",
     hello: "",
     replies: []
@@ -152,7 +152,7 @@
   function shopMeta(token, nameHint) {
     const t = String(token || "").trim();
     let name = String(nameHint || "").trim() || "Shop";
-    let avatar = "/images/icon-vuaproxy.png?v=20260915logo1";
+    let avatar = "/images/icon-vuaproxy.webp?v=20261225";
     if (t && typeof shopByToken === "function") {
       const s = shopByToken(t);
       if (s) {

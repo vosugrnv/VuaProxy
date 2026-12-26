@@ -1,0 +1,15 @@
+# Vua Proxy
+
+> Cửa hàng proxy tĩnh IPv4 và proxy xoay residential theo quốc gia. Hỗ trợ HTTP và SOCKS5, giao tự động sau thanh toán.
+
+## Trang chính
+- [Trang chủ](https://www.vuaproxy.cloud/)
+- [Tất cả proxy](https://www.vuaproxy.cloud/tat-ca-san-pham)
+- [Khu vực proxy](https://www.vuaproxy.cloud/tat-ca-khu-vuc)
+- [Giới thiệu](https://www.vuaproxy.cloud/gioi-thieu)
+- [Chia sẻ](https://www.vuaproxy.cloud/chia-se)
+- [Liên hệ](https://www.vuaproxy.cloud/lien-he)
+
+## Liên hệ
+- Email: support@vuaproxy.cloud
+- Website: https://www.vuaproxy.cloud/

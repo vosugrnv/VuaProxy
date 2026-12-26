@@ -29,20 +29,39 @@ jobs:
           rm -rf /tmp/vuaproxy-static.Caddyfile
           cat >/tmp/vuaproxy-static.Caddyfile <<'EOF'
           :3102 {
+          	header {
+          		X-Content-Type-Options nosniff
+          		Referrer-Policy strict-origin-when-cross-origin
+          		Strict-Transport-Security "max-age=86400"
+          	}
+          	@static path /images/* /favicon.ico /favicon.png
+          	header @static Cache-Control "public, max-age=604800"
+          	redir /vi/chia-se/* /chia-se 301
+          	redir /vi/danh-sach-chia-se* /chia-se 301
+          	redir /vi/* /tat-ca-san-pham 301
+          	redir /danh-sach-chia-se* /chia-se 301
+          	redir /danh-sach-san-pham* /tat-ca-san-pham 301
+          	redir /category* /tat-ca-san-pham 301
+          	redir /dang-ky-nguoi-ban* /lien-he 301
+          	redir /lay-toan-bo-url* /sitemap.xml 301
+          	redir /index.html / 301
+          	redir /blog /chia-se 301
           	handle_path /uploads/* {
           		root * /srv/uploads
           		file_server
           	}
+          	@slash path_regexp slash ^/([^/\\].*?)/+$
+          	redir @slash /{re.slash.1} 308
           	@chiase path_regexp chiase ^/chia-se/[^/]+
           	handle @chiase {
           		root * /srv/web
-          		rewrite * /chia-se-bai.html
+          		try_files {path}.html
           		file_server
           	}
           	@country path_regexp country ^/tat-ca-khu-vuc/
           	handle @country {
           		root * /srv/web
-          		rewrite * /khu-vuc-quoc-gia.html
+          		try_files {path}.html {path}
           		file_server
           	}
           	@product path_regexp product ^/tat-ca-san-pham/.+-[0-9]+/?$
@@ -57,9 +76,20 @@ jobs:
           		rewrite * /tat-ca-san-pham.html
           		file_server
           	}
+          	@chat path_regexp chat ^/tin-nhan/
+          	handle @chat {
+          		root * /srv/web
+          		rewrite * /tin-nhan.html
+          		file_server
+          	}
           	handle {
           		root * /srv/web
-          		try_files {path} {path}.html {path}/index.html /index.html
+          		try_files {path} {path}.html {path}/index.html
+          		file_server
+          	}
+          	handle_errors {
+          		root * /srv/web
+          		rewrite * /404.html
           		file_server
           	}
           }

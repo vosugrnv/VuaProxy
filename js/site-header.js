@@ -82,7 +82,7 @@
       '<svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
       "</button>" +
       '<a href="/" class="logo">' +
-      '<img class="logo-img" src="/images/logo-vuaproxy.png?v=20260915logo1" alt="Vua Proxy - Proxy tĩnh & proxy xoay">' +
+      '<img class="logo-img" src="/images/logo-vuaproxy.webp?v=20261225" alt="Vua Proxy - Proxy tĩnh & proxy xoay">' +
       "</a>" +
       '<div class="search-bar">' +
       '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
@@ -483,7 +483,7 @@
       '<div class="container footer-grid">' +
       '<div class="footer-col footer-col-brand">' +
       '<a href="/" class="logo footer-logo">' +
-      '<img class="logo-img" src="/images/logo-vuaproxy.png?v=20260915logo1" alt="Vua Proxy">' +
+      '<img class="logo-img" src="/images/logo-vuaproxy.webp?v=20261225" alt="Vua Proxy">' +
       "</a>" +
       '<p class="footer-desc">Vua Proxy cung cấp proxy tĩnh IPv4 và proxy xoay residential đa quốc gia — IP sạch, giao tự động, bảo hành rõ ràng.</p>' +
       '<p class="footer-desc"><strong>Giờ làm việc:</strong> 08:00 - 22:00 , <strong>phục vụ tất cả các ngày</strong> (kể cả Lễ &amp; Tết).</p>' +
@@ -568,12 +568,7 @@
   };
 
   function ensureSideBanners() {
-    if (document.querySelector('script[data-vuammo-side-banners]')) return;
-    const s = document.createElement("script");
-    s.src = "/js/side-banners.js?v=20260912bento4";
-    s.defer = true;
-    s.dataset.vuammoSideBanners = "1";
-    document.head.appendChild(s);
+    /* banner CapCut/Netflix đã gỡ */
   }
 
   function ensureTrafficViet() {

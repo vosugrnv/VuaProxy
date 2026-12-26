@@ -357,7 +357,7 @@
       const s = shopByName(name);
       if (s) token = String(s.token || "").trim();
     }
-    let avatar = "/images/logo-vuaproxy.png?v=20260915logo1";
+    let avatar = "/images/logo-vuaproxy.webp?v=20261225";
     if (token && typeof shopByToken === "function") {
       const s = shopByToken(token);
       if (s) {

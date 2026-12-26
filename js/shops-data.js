@@ -10,14 +10,14 @@ const VUAMMO_SHOPS = [
     rating: 4.9,
     joinedYear: 2024,
     bio: "Vua Proxy cung cấp proxy tĩnh IPv4 và proxy xoay residential đa quốc gia — giao nhanh, bảo hành rõ ràng.",
-    avatar: "/images/icon-vuaproxy.png?v=20260915logo1",
+    avatar: "/images/icon-vuaproxy.webp?v=20261225",
     chatRoomId: "shop_vuaproxy"
   }
 ];
 
 function absAssetUrl(u) {
   const s = String(u || "").trim();
-  if (!s) return "/images/icon-vuaproxy.png?v=20260915logo1";
+  if (!s) return "/images/icon-vuaproxy.webp?v=20261225";
   if (/^(https?:|data:|blob:|\/)/i.test(s)) return s;
   return "/" + s.replace(/^\.\//, "");
 }
@@ -41,8 +41,8 @@ function shopHref() {
   return "/tat-ca-san-pham";
 }
 function shopAvatarUrl(shop) {
-  if (!shop) return "/images/icon-vuaproxy.png?v=20260915logo1";
-  return absAssetUrl(shop.avatar || "/images/icon-vuaproxy.png?v=20260915logo1");
+  if (!shop) return "/images/icon-vuaproxy.webp?v=20261225";
+  return absAssetUrl(shop.avatar || "/images/icon-vuaproxy.webp?v=20261225");
 }
 function productsOfShop(shop) {
   if (!shop || typeof RAW_PRODUCTS === "undefined") return [];

@@ -20,7 +20,8 @@
   if(!post) return;
   const seoPath = String(post.canonicalPath || shareSeoPath(post)).replace(/^\/vi\//, "/");
 
-  document.title = (post.metaTitle || post.title) + " | Chia sẻ Vua Proxy";
+  const headTitle = post.metaTitle || post.title;
+  document.title = (headTitle + " | Vua Proxy").length <= 65 ? headTitle + " | Vua Proxy" : headTitle;
   const setMeta = (attr, key, content) => {
     let el = document.querySelector(`meta[${attr}="${key}"]`);
     if(!el){
@@ -62,9 +63,9 @@
     publisher: {
       "@type":"Organization",
       name:"Vua Proxy",
-      logo: {"@type":"ImageObject", url: "https://www.vuaproxy.cloud/images/logo-vuaproxy.png?v=20260915logo1"}
+      logo: {"@type":"ImageObject", url: "https://www.vuaproxy.cloud/images/logo-vuaproxy.webp?v=20261225"}
     },
-    mainEntityOfPage: seoPath
+    mainEntityOfPage: new URL(seoPath, "https://www.vuaproxy.cloud").href
   };
   let ld = document.getElementById("articleJsonLd");
   if(!ld){
