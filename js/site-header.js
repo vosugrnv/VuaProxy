@@ -440,7 +440,7 @@
       { code: "au", slug: "proxy-uc", name: "Úc" },
       { code: "in", slug: "proxy-an-do", name: "Ấn Độ" },
       { code: "ca", slug: "proxy-canada", name: "Canada" },
-      { code: "sg", slug: "singapore", name: "Singapore" }
+      { code: "sg", slug: "proxy-singapore", name: "Singapore" }
     ];
     const locs = window.VUAPROXY_LOCATIONS || [];
     const FEATURED = defaults.map(function (d) {

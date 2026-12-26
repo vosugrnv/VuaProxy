@@ -6,11 +6,18 @@ const root = __dirname;
 const port = 5174;
 
 const COUNTRY_CODE_TO_SLUG = {};
+const COUNTRY_OLD_SLUG_TO_SLUG = {};
 try {
   const locSrc = fs.readFileSync(path.join(root, "js", "locations-data.js"), "utf8");
   const re = /code:\s*"([a-z]{2})"[\s\S]*?slug:\s*"([^"]+)"/g;
   let m;
   while ((m = re.exec(locSrc))) COUNTRY_CODE_TO_SLUG[m[1]] = m[2];
+} catch (_) {}
+try {
+  const map = JSON.parse(fs.readFileSync(path.join(root, "scripts", "_country-slug-map.json"), "utf8"));
+  for (const row of map) {
+    if (row.oldSlug && row.newSlug) COUNTRY_OLD_SLUG_TO_SLUG[row.oldSlug] = row.newSlug;
+  }
 } catch (_) {}
 
 const types = {
@@ -127,7 +134,7 @@ function resolveFile(urlPath) {
   const countrySeg = filePath.match(/^\/tat-ca-khu-vuc\/([a-z0-9-]+)\/?$/i);
   if (countrySeg) {
     const seg = countrySeg[1].toLowerCase();
-    const slug = COUNTRY_CODE_TO_SLUG[seg];
+    const slug = COUNTRY_CODE_TO_SLUG[seg] || COUNTRY_OLD_SLUG_TO_SLUG[seg];
     if (slug && slug !== seg) {
       return { redirect: "/tat-ca-khu-vuc/" + slug };
     }
