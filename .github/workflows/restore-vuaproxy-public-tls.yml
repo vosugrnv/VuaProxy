@@ -1,0 +1,84 @@
+name: restore-vuaproxy-public-tls
+on: workflow_dispatch
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install sshpass
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq sshpass
+      - name: Restore public origin TLS for vuaproxy
+        env:
+          VPS_PASS: ${{ secrets.VPS_PASS }}
+        run: |
+          export SSHPASS="$VPS_PASS"
+          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=25 root@187.127.207.14 'bash -s' <<'R'
+          set -euo pipefail
+          CADDY=/srv/platform/infra/caddy/Caddyfile
+          test -f "$CADDY"
+          cp -a "$CADDY" "$CADDY.bak.public-tls.$(date +%s)"
+
+          echo ===BACKUP_TLS===
+          ls -lt /srv/platform/infra/caddy/Caddyfile.bak* | head -8
+          python3 - <<'PY'
+          from pathlib import Path
+          import glob, os, re
+          files = sorted(glob.glob("/srv/platform/infra/caddy/Caddyfile.bak*"), key=os.path.getmtime, reverse=True)[:6]
+          for f in files:
+              text = Path(f).read_text(errors="replace")
+              m = re.search(r"www\.vuaproxy\.cloud,\s*vuaproxy\.cloud \{[\s\S]*?\n\}", text)
+              print("FILE", f)
+              if not m:
+                  print("  no www.vuaproxy https block")
+                  continue
+              block = m.group(0)
+              print("  tls_internal", "tls internal" in block)
+              print("  snippet", " | ".join(line.strip() for line in block.splitlines()[:4]))
+          PY
+
+          echo ===CADDY_MOUNTS===
+          docker inspect platform-caddy -f '{{range .Mounts}}{{.Source}} -> {{.Destination}}{{"\n"}}{{end}}'
+
+          echo ===STORED_CERTS===
+          docker exec platform-caddy sh -c 'find /data /config -iname "*vuaproxy*" 2>/dev/null | head -40' || true
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("/srv/platform/infra/caddy/Caddyfile")
+          text = p.read_text()
+
+          def strip_internal(match):
+              return re.sub(r"\n[ \t]*tls internal\n", "\n", match.group(0))
+
+          text2, n1 = re.subn(r"\nwww\.vuaproxy\.cloud,\s*vuaproxy\.cloud \{[\s\S]*?\n\}", strip_internal, text, count=1)
+          text2, n2 = re.subn(r"\nadmin\.vuaproxy\.cloud \{[\s\S]*?\n\}", strip_internal, text2, count=1)
+          if n1 != 1 or n2 != 1:
+              raise SystemExit(f"expected vuaproxy https blocks, got www={n1} admin={n2}")
+          if "www.vuaproxy.cloud, vuaproxy.cloud {\n\ttls internal" in text2:
+              raise SystemExit("tls internal still present on www block")
+          p.write_text(text2)
+          print("removed tls internal from vuaproxy https blocks")
+          PY
+
+          docker exec platform-caddy caddy validate --config /etc/caddy/Caddyfile
+          docker exec platform-caddy caddy reload --config /etc/caddy/Caddyfile
+          echo ===WAIT_PUBLIC_CERT===
+          ok=0
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            issuer=$(echo | openssl s_client -connect 127.0.0.1:443 -servername www.vuaproxy.cloud 2>/dev/null | openssl x509 -noout -issuer -subject -dates 2>/dev/null || true)
+            echo "try $i"
+            echo "$issuer"
+            if echo "$issuer" | grep -qiE "Let's Encrypt|Google Trust Services|ZeroSSL|Cloudflare"; then
+              ok=1
+              break
+            fi
+            sleep 5
+          done
+          echo ===CADDY_LOG===
+          docker logs platform-caddy --tail 40 2>&1 | grep -Ei 'vuaproxy|certificate|error|tls' | tail -30 || true
+          curl -skS -m 8 -o /dev/null -w 'https-www %{http_code}\n' --resolve www.vuaproxy.cloud:443:127.0.0.1 https://www.vuaproxy.cloud/
+          curl -skS -m 8 -o /dev/null -w 'https-admin %{http_code}\n' --resolve admin.vuaproxy.cloud:443:127.0.0.1 https://admin.vuaproxy.cloud/admin.html
+          test "$ok" = 1
+          echo PUBLIC_TLS_OK
+          R

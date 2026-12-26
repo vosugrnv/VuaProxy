@@ -240,7 +240,7 @@ p.write_text(text)
 print("injected host handlers into :80 (static via", static_up, ")")
 PY
 
-# HTTPS for Cloudflare Full (self-signed via tls internal)
+# HTTPS for Cloudflare Full (strict): public Let's Encrypt certs, not tls internal.
 python3 - "$HOSTIP" "$STATIC_UP" <<'PY'
 from pathlib import Path
 import re, sys
@@ -251,7 +251,6 @@ text = re.sub(r"\nwww\.vuaproxy\.cloud,\s*vuaproxy\.cloud \{[\s\S]*?\n\}\n*", "\
 text = re.sub(r"\nadmin\.vuaproxy\.cloud \{[\s\S]*?\n\}\n*", "\n", text)
 site = f"""
 www.vuaproxy.cloud, vuaproxy.cloud {{
-	tls internal
 	encode gzip
 	handle /api/* {{
 		uri strip_prefix /api
@@ -269,7 +268,6 @@ www.vuaproxy.cloud, vuaproxy.cloud {{
 }}
 
 admin.vuaproxy.cloud {{
-	tls internal
 	encode gzip
 	header X-Robots-Tag "noindex, nofollow"
 	handle /api/* {{
@@ -288,7 +286,7 @@ admin.vuaproxy.cloud {{
 }}
 """
 p.write_text(text.rstrip() + "\n" + site + "\n")
-print("HTTPS tls internal site blocks written")
+print("HTTPS public TLS site blocks written")
 PY
 
 docker exec platform-caddy caddy validate --config /etc/caddy/Caddyfile
