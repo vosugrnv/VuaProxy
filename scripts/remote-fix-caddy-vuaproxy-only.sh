@@ -27,7 +27,7 @@ cat >/tmp/vuaproxy-static.Caddyfile <<'EOF'
 		Referrer-Policy strict-origin-when-cross-origin
 		Strict-Transport-Security "max-age=31536000"
 	}
-	@blocked path /serve.js /images/faq/faq-support-red.png
+	@blocked path /serve.js
 	respond @blocked 404
 	@static path /images/* /favicon.ico /favicon.png
 	header @static Cache-Control "public, max-age=604800"

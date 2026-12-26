@@ -23,7 +23,7 @@ jobs:
             --exclude=./.git --exclude=./.github --exclude=./.vercel \
             --exclude=./api/node_modules --exclude=./node_modules --exclude=./scripts --exclude=./vi \
             --exclude='./api/.env*' --exclude='*.bak' --exclude='*.bak_*' \
-            --exclude=./serve.js --exclude=./images/faq/faq-support-red.png .
+            --exclude=./serve.js .
 
           $SCP /tmp/vuaproxy-site.tar.gz "root@$DEST:/tmp/vuaproxy-site.tar.gz"
           $SCP scripts/remote-fix-caddy-vuaproxy-only.sh "root@$DEST:/tmp/remote-fix-caddy-vuaproxy-only.sh"

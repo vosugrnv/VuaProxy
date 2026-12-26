@@ -232,7 +232,7 @@ const server = http.createServer((req, res) => {
   try {
     const rawUrl = req.url || "/";
     const pathname = decodeURIComponent(rawUrl.split("?")[0]).replace(/\/+$/, "") || "/";
-    if (pathname === "/serve.js" || pathname === "/images/faq/faq-support-red.png") {
+    if (pathname === "/serve.js") {
       send(res, 404, "Not found");
       return;
     }
