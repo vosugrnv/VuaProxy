@@ -566,7 +566,7 @@
       {
         tag: "Hỗ trợ",
         tone: "amber",
-        title: "Hỗ trợ 24/7",
+        title: "Hỗ trợ 08:00–22:00",
         body:
           "Đội ngũ Vua Proxy luôn sẵn sàng hỗ trợ kỹ thuật và hướng dẫn gắn proxy " + name + " — kể cả ngày lễ.",
         viz: "support"

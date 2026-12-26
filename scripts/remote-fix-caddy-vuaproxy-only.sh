@@ -39,6 +39,9 @@ cat >/tmp/vuaproxy-static.Caddyfile <<'EOF'
 	redir /lay-toan-bo-url* /sitemap.xml 301
 	redir /index.html / 301
 	redir /blog /chia-se 301
+	redir /gian-hang/* /tat-ca-san-pham 301
+	redir /shop /tat-ca-san-pham 301
+	redir /khu-vuc-quoc-gia /tat-ca-khu-vuc 301
 	# Legacy country codes and pre-proxy slugs
 	redir /tat-ca-khu-vuc/us /tat-ca-khu-vuc/proxy-my 301
 	redir /tat-ca-khu-vuc/united-states /tat-ca-khu-vuc/proxy-my 301
@@ -438,10 +441,10 @@ cat >/tmp/vuaproxy-static.Caddyfile <<'EOF'
 		try_files {path}.html {path}
 		file_server
 	}
-	@product path_regexp product ^/tat-ca-san-pham/.+-[0-9]+/?$
+	@product path_regexp product ^/tat-ca-san-pham/([^/]+-[0-9]+)/?$
 	handle @product {
 		root * /srv/web
-		rewrite * /product.html
+		try_files /tat-ca-san-pham/{re.product.1}.html
 		file_server
 	}
 	@cat path_regexp cat ^/tat-ca-san-pham/

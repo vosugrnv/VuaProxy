@@ -25,11 +25,11 @@ const REVIEW_NAMES = [
   "Vũ Thanh Trúc","Đỗ Quang Vinh","Bùi Mỹ Linh","Ngô Hải Đăng","Phan Khánh Vy"
 ];
 const REVIEW_TEXTS = [
-  "Giao tài khoản nhanh, dùng ổn định, chat hỗ trợ nhiệt tình.",
+  "Giao proxy nhanh, dùng ổn định, chat hỗ trợ nhiệt tình.",
   "Giá tốt hơn mua ngoài, bảo hành rõ ràng nên yên tâm.",
-  "Hướng dẫn kích hoạt dễ hiểu, người mới cũng làm được.",
+  "Hướng dẫn gắn proxy dễ hiểu, người mới cũng làm được.",
   "Mua lần 2 rồi, chất lượng vẫn tốt như lần đầu.",
-  "Thanh toán xong vài phút là nhận email, rất tiện.",
+  "Thanh toán xong khoảng 1 phút là nhận host/port, rất tiện.",
   "Shop uy tín, có lỗi được đổi nhanh trong thời hạn bảo hành."
 ];
 
@@ -227,7 +227,7 @@ function applySeo(){
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Tất cả sản phẩm", item: listingUrl },
+      { "@type": "ListItem", position: 1, name: "Tất cả Proxy", item: listingUrl },
       { "@type": "ListItem", position: 2, name: cat.parentLabel, item: origin + parentPath },
       { "@type": "ListItem", position: 3, name: cat.label, item: origin + childPath },
       { "@type": "ListItem", position: 4, name: product.name, item: absoluteUrl() }
@@ -317,7 +317,7 @@ function faqItems(name){
   return [
     {
       q: name + " của " + shop + " giao hàng như thế nào?",
-      a: name + " do " + shop + " cung cấp hoàn toàn online trên Vua Proxy. Bạn đặt mua trên trang sản phẩm và nhận thông tin tài khoản qua hệ thống sau khi thanh toán thành công (thường trong vài phút)."
+      a: name + " do " + shop + " cung cấp hoàn toàn online trên Vua Proxy. Bạn đặt mua trên trang sản phẩm và nhận host/port/user/pass trong đơn hàng sau khi thanh toán thành công (thường trong khoảng 1 phút)."
     },
     {
       q: "Giá " + name + " tại " + shop + " là bao nhiêu?",
@@ -329,11 +329,11 @@ function faqItems(name){
     },
     {
       q: "Mua " + name + " từ " + shop + " có được bảo hành không?",
-      a: "Có. " + shop + " cam kết bảo hành 1 đổi 1 " + name + " trong suốt thời hạn gói đã mua. Nếu tài khoản lỗi do phía cung cấp, Vua Proxy hỗ trợ cấp lại hoặc hoàn tiền theo chính sách ghi trên sản phẩm."
+      a: "Có. " + shop + " cam kết bảo hành 1 đổi 1 " + name + " trong suốt thời hạn gói đã mua. Nếu proxy lỗi thuộc phạm vi cam kết, Vua Proxy hỗ trợ cấp lại hoặc hoàn tiền theo chính sách ghi trên sản phẩm."
     },
     {
       q: "Thanh toán " + name + " với " + shop + " bằng cách nào?",
-      a: "Bạn thanh toán đơn hàng của " + shop + " bằng chuyển khoản ngân hàng (QR) hoặc số dư ví trên website. Sau khi xác nhận thanh toán, " + shop + " tự động bàn giao " + name + " kèm hướng dẫn kích hoạt qua email."
+      a: "Bạn thanh toán đơn hàng của " + shop + " bằng chuyển khoản ngân hàng (QR) hoặc số dư ví trên website. Sau khi xác nhận thanh toán, " + shop + " tự động bàn giao " + name + " vào đơn hàng."
     }
   ];
 }
@@ -532,7 +532,7 @@ function renderReviews(){
 applySeo();
 
 document.getElementById("breadcrumb").innerHTML =
-  '<a href="/tat-ca-san-pham">Tất cả sản phẩm</a><span class="sep">›</span>' +
+  '<a href="/tat-ca-san-pham">Tất cả Proxy</a><span class="sep">›</span>' +
   '<a href="' + (typeof categoryListingPath === "function" ? categoryListingPath(cat.parentSlug) : ("/tat-ca-san-pham/" + cat.parentSlug)) + '">' + esc(cat.parentLabel) + '</a><span class="sep">›</span>' +
   '<a href="' + (typeof categoryListingPath === "function" ? categoryListingPath(cat.parentSlug, cat.slug) : ("/tat-ca-san-pham/" + cat.parentSlug + "/" + cat.slug)) + '">' + esc(cat.label) + '</a><span class="sep">›</span>' +
   '<span class="current">' + esc(product.name) + '</span>';
@@ -709,15 +709,15 @@ document.getElementById("productWishBtn")?.remove();
 
 document.getElementById("prodDesc").innerHTML =
   "<h2>Vì sao nên mua " + esc(product.name) + " tại Vua Proxy?</h2>" +
-  "<p><strong>" + esc(product.name) + "</strong> tại Vua Proxy là tài khoản/gói chính chủ, được kiểm tra trước khi bàn giao, cam kết hoạt động ổn định trong suốt thời hạn sử dụng. Giao tự động qua email chỉ trong 5–15 phút sau thanh toán.</p>" +
+  "<p><strong>" + esc(product.name) + "</strong> tại Vua Proxy là gói proxy theo quốc gia, hỗ trợ HTTP/SOCKS5, giao tự động sau thanh toán và dùng được với trình duyệt antidetect.</p>" +
   "<ul>" +
-  "<li>Đầy đủ tính năng như bản trả phí gốc.</li>" +
+  "<li>Chọn Type HTTP hoặc SOCKS5 khi đặt mua.</li>" +
   "<li>Bảo hành 1 đổi 1 trọn thời hạn nếu lỗi từ nhà cung cấp.</li>" +
   "<li>Hỗ trợ kỹ thuật nhanh qua chat 8h–22h hàng ngày.</li>" +
   "<li>Hoàn tiền 100% nếu không giao được trong thời gian cam kết.</li>" +
   "</ul>" +
-  "<h2>Hướng dẫn kích hoạt &amp; bảo hành</h2>" +
-  "<p>Sau khi đặt hàng thành công, hệ thống gửi thông tin " + esc(product.name) + " kèm hướng dẫn kích hoạt qua email. Cần hỗ trợ thêm, đội ngũ CSKH Vua Proxy sẵn sàng qua chat trên website.</p>";
+  "<h2>Hướng dẫn nhận proxy &amp; bảo hành</h2>" +
+  "<p>Sau khi đặt hàng thành công, hệ thống giao " + esc(product.name) + " vào đơn hàng kèm host, port, user và password. Cần hỗ trợ thêm, đội ngũ CSKH Vua Proxy sẵn sàng qua chat trên website.</p>";
 
 document.getElementById("prodFaq").innerHTML =
   "<h2>Câu hỏi thường gặp</h2>" +
@@ -743,13 +743,12 @@ document.getElementById("relatedGrid").innerHTML =
   const level = sellerLevel(seller);
   const success = sellerSuccessRate(seller);
   const joined = sellerJoinText(seller);
-  const cats = (product.cats || []).filter(Boolean).slice(0, 2);
   const nameHtml = href
     ? ('<a href="' + esc(href) + '"><strong>' + esc(shopName) + "</strong></a>")
     : ("<strong>" + esc(shopName) + "</strong>");
-  const introFocus = cats.length
-    ? ("Chuyên " + cats.join(", ").toLowerCase() + " và các sản phẩm số liên quan")
-    : "Chuyên tài khoản, phần mềm và công cụ số";
+  const introFocus = product.countryName
+    ? ("Chuyên proxy " + product.countryName + " và proxy đa quốc gia")
+    : "Chuyên proxy dân cư và datacenter đa quốc gia";
 
   const chatAttrs =
     ' data-shop-token="' + esc(seller.token || "") + '"' +

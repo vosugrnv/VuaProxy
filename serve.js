@@ -70,9 +70,9 @@ function resolveFile(urlPath) {
     const b = catMatch[2];
     // Product detail: slug ending with -digits
     if (!b && /-\d+$/.test(a)) {
-      const staticFile = path.join(root, "vi", "tat-ca-san-pham", a + ".html");
+      const staticFile = path.join(root, "tat-ca-san-pham", a + ".html");
       if (fs.existsSync(staticFile)) return staticFile;
-      return path.join(root, "product.html");
+      return path.join(root, "__missing_product__.html");
     }
     // Parent or parent/child category → listing page
     return path.join(root, "tat-ca-san-pham.html");
@@ -122,12 +122,11 @@ function resolveFile(urlPath) {
     return path.join(root, "tin-nhan.html");
   }
 
-  /* Shop pretty URLs → shop.html (legacy) or listing */
-  if (/^\/gian-hang\/[^/]+$/i.test(filePath)) {
-    const slug = filePath.split("/").pop();
-    const f = path.join(root, "gian-hang", slug + ".html");
-    if (fs.existsSync(f)) return f;
-    return path.join(root, "shop.html");
+  if (filePath === "/shop" || /^\/gian-hang(\/|$)/i.test(filePath)) {
+    return { redirect: "/tat-ca-san-pham" };
+  }
+  if (filePath === "/khu-vuc-quoc-gia") {
+    return { redirect: "/tat-ca-khu-vuc" };
   }
 
   /* Country location pages: /tat-ca-khu-vuc/proxy-viet-nam or legacy /vn */
