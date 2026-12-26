@@ -6,7 +6,7 @@
 
   function flagUrl(code) {
     const c = String(code || "un").toLowerCase();
-    return "/images/flags/" + c + ".png";
+    return "/images/flags/" + c + ".png?v=20261226";
   }
   function flagImgHtml(code, name) {
     const c = String(code || "un").toLowerCase();

@@ -89,7 +89,7 @@
       price: pkg.monthPrice,
       regular: pkg.monthPricePrivate || pkg.monthPrice,
       pricePrivate: pkg.monthPricePrivate || null,
-      image: "/images/flags/" + country.code + ".png",
+      image: "/images/flags/" + country.code + ".png?v=20261226",
       rating: 4.9,
       cats: ["proxy", country.code, pkg.key],
       inStock: true,

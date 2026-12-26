@@ -1577,7 +1577,7 @@
       '<div class="adm-field"><label>Tên gói (có quốc gia) *</label><input id="npName" placeholder="VD: Proxy dân cư tĩnh Private · Mỹ"></div>' +
       '<div class="adm-field"><label>Giá / 30 ngày ₫ *</label><input id="npPrice" type="number" min="0" step="1000" value="10000"></div>' +
       '<div class="adm-field"><label>Ghi chú</label><input id="npNote" placeholder="Share3/Share5, pack…"></div>' +
-      '<div class="adm-field"><label>Ảnh (mặc định = cờ quốc gia)</label><input id="npImage" placeholder="/images/flags/us.png"></div>' +
+      '<div class="adm-field"><label>Ảnh (mặc định = cờ quốc gia)</label><input id="npImage" placeholder="/images/flags/us.png?v=20261226"></div>' +
       '<div class="adm-compose-actions">' +
       '<button type="button" class="btn btn-primary" id="npSave">Lưu</button>' +
       '<button type="button" class="btn btn-outline" id="npCancel">Huỷ</button></div></div>' +
@@ -1647,7 +1647,7 @@
       } else {
         document.getElementById("npName").value = cur.replace(/\s·\s.*$/, " · " + label);
       }
-      document.getElementById("npImage").value = "/images/flags/" + code + ".png";
+      document.getElementById("npImage").value = "/images/flags/" + code + ".png?v=20261226";
     }
 
     document.getElementById("prodNew")?.addEventListener("click", () => openCompose(null));
@@ -1670,7 +1670,7 @@
       const editId = document.getElementById("npEditId").value.trim();
       const image =
         document.getElementById("npImage").value.trim() ||
-        "/images/flags/" + code + ".png";
+        "/images/flags/" + code + ".png?v=20261226";
       const note = document.getElementById("npNote").value.trim();
 
       if (editId && !cmsIds.has(editId) && catalog.some((p) => String(p.id) === editId)) {

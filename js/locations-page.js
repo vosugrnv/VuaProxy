@@ -9,7 +9,7 @@
 
   function flagSrc(code) {
     const c = String(code || "").toLowerCase();
-    return "/images/flags/" + c + ".png";
+    return "/images/flags/" + c + ".png?v=20261226";
   }
   function flagOnError(img, code) {
     if (!img || img.dataset.cdn) return;

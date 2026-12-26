@@ -463,7 +463,7 @@
           '<a class="footer-country" href="' + (window.VUAPROXY_countryHref ? window.VUAPROXY_countryHref(c) : ("/tat-ca-khu-vuc/" + (c.slug || c.code))) + '">' +
           '<img class="footer-country-flag" src="/images/flags/' +
           c.code +
-          '.png" alt="" width="22" height="22" loading="lazy">' +
+          '.png?v=20261226" alt="" width="22" height="22" loading="lazy">' +
           "<span>" +
           c.name +
           "</span></a>"

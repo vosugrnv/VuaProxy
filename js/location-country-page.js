@@ -1,7 +1,7 @@
 (function () {
   const locations = window.VUAPROXY_LOCATIONS || [];
   function flagUrl(code) {
-    return "/images/flags/" + String(code || "").toLowerCase() + ".png";
+    return "/images/flags/" + String(code || "").toLowerCase() + ".png?v=20261226";
   }
   function bindFlagFallback(img, code) {
     if (!img) return;
@@ -289,7 +289,7 @@
           name: name,
           price: unit,
           qty: qty,
-          image: "/images/flags/" + code + ".png",
+          image: "/images/flags/" + code + ".png?v=20261226",
           countryCode: code,
           country: countryName,
           packageKey: pkgKey,
@@ -457,7 +457,7 @@
         '<path class="lcp-chart-line" d="M18 112 C58 104,78 96,108 88 C138 80,158 70,188 52 C218 34,248 44,302 28" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>' +
         '<circle class="lcp-chart-dot" cx="188" cy="52" r="5.5" fill="#fff"/>' +
         "</svg>" +
-        '<span class="lcp-flag-float"><img src="/images/flags/' + flag + '.png" alt="" width="14" height="14" loading="lazy" onerror="this.style.display=\'none\'">' + cc + "</span>" +
+        '<span class="lcp-flag-float"><img src="/images/flags/' + flag + '.png?v=20261226" alt="" width="14" height="14" loading="lazy" onerror="this.style.display=\'none\'">' + cc + "</span>" +
         "</div></div>"
       );
     }

@@ -57,7 +57,7 @@ const scripts = `<script src="js/products-data.js"></script>
 <script src="js/api-client.js?v=20260907c"></script>
 <script src="js/cart-store.js?v=20260907c"></script>
 <script src="js/wish-store.js?v=20260907c"></script>
-<script src="js/site-header.js?v=20260926nav1"></script>
+<script src="js/site-header.js?v=20261226flag"></script>
 <script src="js/auth.js?v=20260907f"></script>
 <script src="js/cart-page.js"></script>
 <script src="js/shop-page.js?v=20260907g"></script>
