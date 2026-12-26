@@ -449,10 +449,10 @@ cat >/tmp/vuaproxy-static.Caddyfile <<'EOF'
 		try_files /tat-ca-san-pham/{re.product.1}.html
 		file_server
 	}
-	@cat path_regexp cat ^/tat-ca-san-pham/
+	@cat path_regexp cat ^/tat-ca-san-pham/(.+)$
 	handle @cat {
 		root * /srv/web
-		rewrite * /tat-ca-san-pham.html
+		try_files /tat-ca-san-pham/{re.cat.1}.html /tat-ca-san-pham.html
 		file_server
 	}
 	@chat path_regexp chat ^/tin-nhan/

@@ -74,7 +74,11 @@ function resolveFile(urlPath) {
       if (fs.existsSync(staticFile)) return staticFile;
       return path.join(root, "__missing_product__.html");
     }
-    // Parent or parent/child category → listing page
+    // Parent or parent/child category → prerendered listing HTML when present
+    const listingFile = b
+      ? path.join(root, "tat-ca-san-pham", a, b + ".html")
+      : path.join(root, "tat-ca-san-pham", a + ".html");
+    if (fs.existsSync(listingFile)) return listingFile;
     return path.join(root, "tat-ca-san-pham.html");
   }
 

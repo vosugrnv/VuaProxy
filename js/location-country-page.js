@@ -668,11 +668,32 @@
       market = "châu Đại Dương";
       task = "kiểm tra website và chiến dịch mà độ trễ cùng vị trí địa lý làm lệch kết quả";
     }
+    const featured = {
+      US: "IP Mỹ hay được chọn khi tài khoản, ads hoặc cửa hàng yêu cầu hồ sơ United States, tách khỏi IP Canada hay Mexico.",
+      GB: "IP Anh dùng khi cần xem giá, phí ship và nội dung chỉ mở cho United Kingdom, không thay bằng IP châu Âu khác.",
+      JP: "IP Nhật Bản phù hợp khi trang đích, sàn hoặc chiến dịch chỉ hiện đúng nội dung tiếng Nhật và vị trí Japan.",
+      DE: "IP Đức dùng để đối chiếu cửa hàng, hóa đơn và kết quả tìm kiếm theo thị trường Germany.",
+      FR: "IP Pháp dùng khi cần hồ sơ France cho ads, cửa hàng hoặc nội dung chỉ phục vụ người dùng tại Pháp.",
+      VN: "IP Việt Nam dùng cho dịch vụ nội địa, giá theo tỉnh thành và tài khoản yêu cầu vị trí trong nước.",
+      SG: "IP Singapore hay được chọn cho tài khoản và chiến dịch khu vực Đông Nam Á cần vị trí Singapore.",
+      KR: "IP Hàn Quốc dùng khi nội dung, giá hoặc quảng cáo chỉ hiện đúng cho người dùng tại South Korea.",
+      AU: "IP Úc dùng để kiểm tra website và chiến dịch mà vị trí Australia làm lệch kết quả nếu dùng IP châu Á.",
+      CA: "IP Canada tách khỏi IP Mỹ khi tài khoản hoặc cửa hàng yêu cầu đúng vị trí Canada.",
+      TH: "IP Thái Lan dùng khi cần xem giá nội địa và nội dung chỉ mở cho người dùng tại Thailand.",
+      ID: "IP Indonesia dùng cho sàn, giá và chiến dịch chỉ phục vụ người dùng tại Indonesia.",
+      IN: "IP Ấn Độ dùng khi cần hồ sơ India cho nghiên cứu giá, ads hoặc nội dung địa phương.",
+      BR: "IP Brazil dùng khi cửa hàng hoặc chiến dịch yêu cầu vị trí Brazil, không dùng chung với IP Mỹ.",
+      NL: "IP Hà Lan dùng để đối chiếu dịch vụ và giá theo thị trường Netherlands."
+    };
     const slug = country.slug || country.code;
+    const extra = featured[code] || (
+      "Pool " + name + " chỉ gắn mã " + code + " (" + nameEn + "), tách khỏi các trang quốc gia lân cận trong nhóm " + market + "."
+    );
     return (
       "<p>Proxy " + name + " gắn mã quốc gia <strong>" + code + "</strong>, thuộc nhóm " + market +
       ". Pool hiện khoảng <strong>" + ips + " IP</strong>. Người mua tại Việt Nam thường dùng IP " +
       nameEn + " khi cần " + task + ".</p>" +
+      "<p>" + extra + "</p>" +
       "<p>Trang này liên kết trực tiếp tới từng gói đang bán của " + name +
       ": dân cư tĩnh Private, datacenter, gói 100 proxy dân cư và gói 100 proxy datacenter. " +
       "Chọn đúng gói rồi đặt mua; hỗ trợ kỹ thuật qua chat từ 08:00 đến 22:00. " +

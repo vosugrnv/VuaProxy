@@ -144,7 +144,6 @@ function buildCatalog(){
     childEntries.sort((a, b) => b.count - a.count || a.title.localeCompare(b.title, "vi"));
 
     for(const entry of childEntries){
-      if(entry.count <= 0) continue;
       if(!catalogBySlug.has(entry.slug)) catalogBySlug.set(entry.slug, entry);
     }
 
