@@ -34,7 +34,7 @@ function main() {
   const locs = loadLocsFromSitemap();
   if (!locs.length) throw new Error("No URLs in sitemap.xml");
 
-  fs.writeFileSync(path.join(ROOT, "sitemap.txt"), locs.join("\n") + "\n");
+  // sitemap.txt is retired; sitemap.xml is the public sitemap.
 
   const partsDir = path.join(ROOT, "sitemaps");
   fs.mkdirSync(partsDir, { recursive: true });

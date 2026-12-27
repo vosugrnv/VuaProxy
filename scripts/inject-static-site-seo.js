@@ -227,7 +227,7 @@ function injectHomeCrawlHub(posts, shops) {
     ["Danh sách URL bài viết", "/danh-sach-chia-se"],
     ["Danh sách gian hàng", "/danh-sach-shop"],
     ["Lấy toàn bộ URL (Screaming Frog)", "/lay-toan-bo-url"],
-    ["sitemap.txt (toàn site)", "/sitemap.txt"],
+    ["sitemap.xml (toàn site)", "/sitemap.xml"],
     ["Giới thiệu", "/gioi-thieu"],
     ["FAQs", "/faqs"],
     ["Liên hệ", "/lien-he"],
@@ -377,12 +377,9 @@ function writeSitemap(products, posts, shops) {
           ORIGIN +
           u.loc +
           "</loc>\n" +
-          "    <changefreq>" +
-          u.changefreq +
-          "</changefreq>\n" +
-          "    <priority>" +
-          u.priority +
-          "</priority>\n" +
+          "    <lastmod>" +
+          (u.lastmod || "2026-12-27") +
+          "</lastmod>\n" +
           "  </url>"
         );
       })

@@ -94,7 +94,7 @@
     /* Sidebar recent */
     const side = document.getElementById("shareSidePosts");
     if(side){
-      side.innerHTML = SHARE_POSTS.slice(0, 5).map(p =>
+      side.innerHTML = sharePostsByCat("all").slice(0, 5).map(p =>
         `<li><a href="${sharePostHref(p)}">${esc(p.title)}</a><span class="sb-post-date">${esc(p.dateLabel)}</span></li>`
       ).join("");
     }

@@ -524,8 +524,8 @@ function shareSeoPath(p) {
 }
 
 function sharePostsByCat(catSlug) {
-  if (!catSlug || catSlug === "all") return SHARE_POSTS.slice();
-  return SHARE_POSTS.filter((p) => p.cat === catSlug);
+  const list = !catSlug || catSlug === "all" ? SHARE_POSTS.slice() : SHARE_POSTS.filter((p) => p.cat === catSlug);
+  return list.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
 }
 
 if (typeof window !== "undefined") {

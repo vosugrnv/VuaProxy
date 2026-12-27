@@ -54,7 +54,10 @@ function resolveFile(urlPath) {
   if (!filePath.startsWith("/")) filePath = "/" + filePath;
   if (filePath.length > 1 && filePath.endsWith("/")) filePath = filePath.slice(0, -1);
 
-  if (filePath === "/" || filePath === "/index.html") {
+  if (filePath === "/index.html") {
+    return { redirect: "/" };
+  }
+  if (filePath === "/") {
     return path.join(root, "index.html");
   }
 
@@ -91,8 +94,17 @@ function resolveFile(urlPath) {
   }
 
   /* Chia sẻ */
-  if (filePath === "/chia-se" || filePath === "/blog") {
+  if (filePath === "/blog" || filePath === "/blog/") {
+    return { redirect: "/chia-se" };
+  }
+  if (filePath === "/chia-se") {
     return path.join(root, "chia-se.html");
+  }
+  if (filePath === "/sitemap.txt") {
+    return { redirect: "/sitemap.xml" };
+  }
+  if (filePath === "/index.html") {
+    return { redirect: "/" };
   }
   const shareMatch = filePath.match(/^\/(?:vi\/)?chia-se\/([^/]+?)(?:\.html)?\/?$/i);
   if (shareMatch) {
@@ -102,14 +114,8 @@ function resolveFile(urlPath) {
   }
 
   /* Danh sách SEO hubs */
-  if (filePath === "/danh-sach-san-pham" || /^\/danh-sach-san-pham\/trang-\d+$/i.test(filePath)) {
-    const paged = filePath.match(/trang-(\d+)$/i);
-    if (paged) {
-      const f = path.join(root, "vi", "danh-sach-san-pham", "trang-" + paged[1] + ".html");
-      if (fs.existsSync(f)) return f;
-    }
-    const idx = path.join(root, "vi", "danh-sach-san-pham", "index.html");
-    if (fs.existsSync(idx)) return idx;
+  if (filePath === "/danh-sach-san-pham" || /^\/danh-sach-san-pham\//i.test(filePath)) {
+    return { redirect: "/tat-ca-san-pham" };
   }
   if (filePath === "/danh-sach-chia-se" || /^\/danh-sach-chia-se\/trang-\d+$/i.test(filePath)) {
     const paged = filePath.match(/trang-(\d+)$/i);

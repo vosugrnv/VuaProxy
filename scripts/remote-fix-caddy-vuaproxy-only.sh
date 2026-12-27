@@ -41,6 +41,8 @@ cat >/tmp/vuaproxy-static.Caddyfile <<'EOF'
 	redir /lay-toan-bo-url* /sitemap.xml 301
 	redir /index.html / 301
 	redir /blog /chia-se 301
+	redir /blog/ /chia-se 301
+	redir /sitemap.txt /sitemap.xml 301
 	redir /gian-hang/* /tat-ca-san-pham 301
 	redir /shop /tat-ca-san-pham 301
 	redir /khu-vuc-quoc-gia /tat-ca-khu-vuc 301
