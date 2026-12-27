@@ -3,11 +3,46 @@
 
 const SHARED_INTRO_HTML = `
   <h2>Proxy là gì?</h2>
-  <p>Proxy là máy chủ trung gian giúp kết nối của bạn đi ra bằng một địa chỉ IP khác. Vua Proxy cung cấp proxy dân cư tĩnh, proxy datacenter và gói 100 proxy theo quốc gia, hỗ trợ HTTP và SOCKS5.</p>
-  <h2>Tại sao nên mua proxy tại Vua Proxy</h2>
-  <p>Chọn đúng quốc gia và số ngày cần dùng, thanh toán trên hệ thống, nhận proxy tự động và theo dõi trạng thái đơn rõ ràng.</p>
-  <p>Mỗi gói có giá và điều kiện bảo hành riêng. Đọc mô tả trước khi đặt đơn.</p>
+  <p>Proxy là máy chủ trung gian để kết nối của bạn đi ra bằng một địa chỉ IP khác. Vua Proxy bán proxy dân cư, proxy datacenter và gói nhiều IP theo quốc gia, hỗ trợ HTTP và SOCKS5.</p>
+  <h2>Cách chọn gói</h2>
+  <p>Chọn quốc gia trước, rồi chọn loại IP: dân cư khi cần IP nhà mạng, datacenter khi cần tốc độ và chi phí thấp hơn. Mỗi gói ghi rõ số ngày, số IP và điều kiện bảo hành. Đọc mô tả trước khi đặt đơn.</p>
+  <p>Sau khi thanh toán, hệ thống giao host, port, username và password vào đơn hàng. Hỗ trợ qua chat trên website và email <a href="mailto:support@vuaproxy.cloud">support@vuaproxy.cloud</a>, trong giờ 08:00–22:00.</p>
 `;
+
+const CATEGORY_INTROS = {
+  "proxy-datacenter": `
+    <h2>Proxy Datacenter dùng khi nào?</h2>
+    <p>Proxy Datacenter lấy IP từ máy chủ tại trung tâm dữ liệu. Loại này phù hợp khi bạn cần nhiều IP, tốc độ ổn định và chi phí thấp hơn proxy dân cư: kiểm tra website theo quốc gia, chạy tool tự động, thu thập dữ liệu công khai hoặc kiểm thử giá và nội dung.</p>
+    <p>Một số nền tảng nhận ra IP máy chủ dễ hơn IP nhà mạng. Nếu bạn đăng nhập tài khoản quan trọng, chạy ads hoặc nuôi nick dài ngày, hãy xem thêm <a href="/tat-ca-san-pham/proxy/proxy-dan-cu">proxy dân cư</a> và bài <a href="/chia-se/proxy-dan-cu-va-datacenter-khac-nhau-the-nao">so sánh dân cư với datacenter</a>.</p>
+    <h2>Cách mua trên trang này</h2>
+    <p>Lọc gói theo quốc gia, chọn dùng chung hoặc dùng riêng nếu gói có hai lựa chọn, rồi chọn số ngày và giao thức HTTP hoặc SOCKS5. Giá niêm yết nằm trên từng thẻ sản phẩm. Sau thanh toán, thông tin proxy được giao vào đơn hàng.</p>
+    <p>Trước khi gắn IP vào việc chính, kiểm tra đúng quốc gia và kết nối theo <a href="/chia-se/meo-kiem-tra-ip-proxy-sach-truoc-khi-dung">checklist kiểm tra IP</a>. Cần hỗ trợ thì chat trên website hoặc gửi email, trong giờ 08:00–22:00.</p>
+  `,
+  "proxy-dan-cu": `
+    <h2>Proxy dân cư dùng khi nào?</h2>
+    <p>Proxy dân cư dùng IP gắn với nhà mạng. Loại này phù hợp khi hồ sơ trình duyệt cần trông giống người dùng thật tại đúng quốc gia: đăng nhập tài khoản, chạy ads, hoặc giữ phiên làm việc dài ngày.</p>
+    <p>Giá thường cao hơn datacenter, và tốc độ phụ thuộc tuyến mạng. Nếu việc của bạn là tool kỹ thuật, kiểm thử hàng loạt hoặc tải lớn mà không bắt buộc IP nhà mạng, <a href="/tat-ca-san-pham/proxy/proxy-datacenter">proxy datacenter</a> thường tiết kiệm hơn. Xem thêm <a href="/chia-se/proxy-dan-cu-va-datacenter-khac-nhau-the-nao">bài so sánh hai loại</a>.</p>
+    <h2>Cách mua trên trang này</h2>
+    <p>Chọn quốc gia trên từng gói, đối chiếu số IP và thời hạn, rồi thanh toán trên website. Nên mua ít IP để kiểm tra trước khi tăng số lượng. Hướng dẫn nhận hàng nằm ở <a href="/chia-se/huong-dan-mua-proxy-tren-vuaproxy">bài mua proxy trong 3 bước</a>.</p>
+  `,
+  "proxy-dan-cu-viet-nam": `
+    <h2>Proxy dân cư Việt Nam</h2>
+    <p>Nhóm này gom các gói proxy dân cư có IP Việt Nam. Dùng khi bạn cần xem giá, nội dung hoặc chạy tài khoản theo thị trường trong nước, với múi giờ và ngôn ngữ khớp người dùng tại Việt Nam.</p>
+    <p>Nếu chỉ cần IP máy chủ tại Việt Nam cho tool hoặc kiểm thử, xem gói datacenter trên <a href="/tat-ca-khu-vuc/proxy-viet-nam">trang Proxy Việt Nam</a>. Với tài khoản quan trọng, ưu tiên IP tĩnh và không đổi proxy giữa phiên đăng nhập.</p>
+    <h2>Cách mua trên trang này</h2>
+    <p>Chọn gói theo số IP và số ngày, thanh toán trên website, rồi nhận host, port, username và password trong đơn hàng. Kiểm tra IP ra đúng Việt Nam trước khi đăng nhập. Hỗ trợ trong giờ 08:00–22:00.</p>
+  `,
+  "luna-proxy": `
+    <h2>Gói Luna proxy</h2>
+    <p>Danh mục Luna proxy gom các gói đang gắn nhãn này trên Vua Proxy. Đọc mô tả từng gói để biết quốc gia, số IP, thời hạn và giao thức trước khi đặt.</p>
+    <p>Sau thanh toán, thông tin kết nối nằm trong đơn hàng. Chọn đúng HTTP hoặc SOCKS5 theo tool bạn dùng — xem <a href="/chia-se/huong-dan-dung-proxy-http-socks5">HTTP và SOCKS5</a>. Nếu gói lỗi thuộc phạm vi bảo hành, mở đơn và chat hỗ trợ trong giờ 08:00–22:00.</p>
+  `,
+  "9proxy": `
+    <h2>Gói 9Proxy</h2>
+    <p>Danh mục 9Proxy gom các gói đang gắn nhãn này trên Vua Proxy. Mỗi thẻ sản phẩm ghi quốc gia, giá và thời hạn. Đọc mô tả trước khi thanh toán vì điều kiện bảo hành theo từng gói.</p>
+    <p>Nhận proxy trong đơn hàng sau khi thanh toán thành công, rồi kiểm tra kết nối trước khi dùng cho tài khoản chính. Hướng dẫn cấu hình nằm ở <a href="/chia-se/huong-dan-gan-proxy-vao-trinh-duyet-antidetect">bài gắn proxy vào antidetect</a>.</p>
+  `
+};
 
 const SHARED_FAQS = [
   { q: "Cách đặt proxy trên Vua Proxy như thế nào?", a: "Chọn quốc gia, chọn gói, số ngày, số lượng và giao thức, rồi thanh toán trên trang. Sau khi thanh toán thành công, theo dõi đơn hàng để nhận thông tin proxy." },
@@ -17,7 +52,8 @@ const SHARED_FAQS = [
   { q: "Có thể hủy đơn hoặc hoàn tiền không?", a: "Tùy trạng thái đơn. Xem chính sách Bảo hành và hoàn tiền, hoặc liên hệ hỗ trợ." }
 ];
 
-function leafIntro(title){
+function leafIntro(title, slug){
+  if(slug && CATEGORY_INTROS[slug]) return CATEGORY_INTROS[slug];
   return `
       <h2>${title}</h2>
       <p>Các gói thuộc nhóm <strong>${title}</strong> tại Vua Proxy, giao tự động, hỗ trợ HTTP và SOCKS5.</p>
@@ -25,7 +61,8 @@ function leafIntro(title){
     `;
 }
 
-function parentIntro(title, note){
+function parentIntro(title, note, slug){
+  if(slug && CATEGORY_INTROS[slug]) return CATEGORY_INTROS[slug];
   return `
       <h2>${title}</h2>
       <p>${note || `Danh mục ${title} tại Vua Proxy gom các gói proxy liên quan để bạn lọc nhanh theo nhu cầu.`}</p>
@@ -107,7 +144,7 @@ function buildCatalog(){
         title,
         count,
         match: byName || (p => productTypeLabels(p).some(l => l.toLowerCase() === key)),
-        introHtml: leafIntro(title),
+        introHtml: leafIntro(title, slug),
         faqs: SHARED_FAQS
       };
       childEntries.push(entry);
@@ -133,7 +170,7 @@ function buildCatalog(){
         title: info.title,
         count: info.count,
         match: p => productTypeLabels(p).some(l => l.toLowerCase() === key),
-        introHtml: leafIntro(info.title),
+        introHtml: leafIntro(info.title, slug),
         faqs: SHARED_FAQS
       });
     }
@@ -157,7 +194,7 @@ function buildCatalog(){
       seoTitle: parent.seoTitle,
       count: RAW_PRODUCTS.filter(inParent).length,
       match: inParent,
-      introHtml: parentIntro(parent.title, parent.note),
+      introHtml: parentIntro(parent.title, parent.note, parent.slug),
       faqs: SHARED_FAQS
     };
     catalogBySlug.set(parent.slug, parentEntry);

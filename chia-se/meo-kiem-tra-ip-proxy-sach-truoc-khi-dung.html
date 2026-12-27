@@ -30,7 +30,7 @@
 <meta property="og:image" content="https://www.vuaproxy.cloud/images/og-vuaproxy.png?v=20261226">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://www.vuaproxy.cloud/"},{"@type":"ListItem","position":2,"name":"Chia sẻ","item":"https://www.vuaproxy.cloud/chia-se"},{"@type":"ListItem","position":3,"name":"Mẹo kiểm tra IP proxy sạch trước khi dùng","item":"https://www.vuaproxy.cloud/chia-se/meo-kiem-tra-ip-proxy-sach-truoc-khi-dung"}]}</script>
 <meta property="og:type" content="article">
-<script type="application/ld+json" id="articleJsonLd">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mẹo kiểm tra IP proxy sạch trước khi dùng","description":"Checklist kiểm tra proxy: đúng quốc gia, blacklist, ping, DNS/WebRTC leak. Tránh gắn IP lỗi vào tài khoản quan trọng trên Vua Proxy.","image":["https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80"],"datePublished":"2026-09-07","dateModified":"2026-09-07","author":{"@type":"Organization","name":"Vua Proxy","url":"https://www.vuaproxy.cloud/"},"publisher":{"@type":"Organization","name":"Vua Proxy","logo":{"@type":"ImageObject","url":"https://www.vuaproxy.cloud/images/logo-vuaproxy.webp"}},"mainEntityOfPage":"https://www.vuaproxy.cloud/chia-se/meo-kiem-tra-ip-proxy-sach-truoc-khi-dung"}</script>
+<script type="application/ld+json" id="articleJsonLd">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mẹo kiểm tra IP proxy sạch trước khi dùng","description":"Checklist kiểm tra proxy: đúng quốc gia, blacklist, ping, DNS/WebRTC leak. Tránh gắn IP lỗi vào tài khoản quan trọng trên Vua Proxy.","image":["https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80"],"datePublished":"2026-09-07","dateModified":"2026-12-27","author":{"@type":"Organization","name":"Vua Proxy","url":"https://www.vuaproxy.cloud/"},"publisher":{"@type":"Organization","name":"Vua Proxy","logo":{"@type":"ImageObject","url":"https://www.vuaproxy.cloud/images/logo-vuaproxy.webp"}},"mainEntityOfPage":"https://www.vuaproxy.cloud/chia-se/meo-kiem-tra-ip-proxy-sach-truoc-khi-dung"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -158,6 +158,12 @@
 <h2>FAQ</h2>
 <div class="share-faq-item"><h3>IP “sạch” nghĩa là gì?</h3><p>Thường hiểu là IP dùng được cho mục đích của bạn: đúng quốc gia, kết nối ổn, không bị tool đánh dấu nặng. Không có IP “vĩnh viễn sạch” với mọi nền tảng.</p></div>
 <div class="share-faq-item"><h3>Có cần check lại mỗi ngày?</h3><p>Với nick đang chạy, check lại khi đổi proxy, sau khi gia hạn, hoặc khi thấy đăng nhập bất thường / checkpoint.</p></div>
+<h2>Cách tự đo ping và độ ổn định</h2>
+<p>Không có một mức ping chuẩn cho mọi quốc gia. IP Mỹ đo từ Việt Nam thường chậm hơn IP trong nước, và điều đó chưa có nghĩa IP hỏng. Hãy đo trên chính máy và mạng bạn sẽ dùng:</p>
+<ol><li>Bật proxy trong đúng profile, không đo bằng trình duyệt thường.</li><li>Check IP 5 lần liên tiếp. Với gói tĩnh, địa chỉ phải giữ nguyên.</li><li>Ghi lại số lần timeout và thời gian mở trang đích bạn thật sự cần.</li><li>Nếu trang đích mở được, quốc gia đúng, và không lộ IP máy, IP đạt bước kiểm tra cơ bản.</li><li>Nếu timeout liên tục hoặc sai quốc gia, dừng lại và đối chiếu đơn hàng trước khi đăng nhập.</li></ol>
+<p>Vua Proxy không công bố một bảng ping cố định trong bài này, vì kết quả phụ thuộc tuyến mạng tại thời điểm bạn đo.</p>
+<h2>Tài liệu gốc</h2>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API" target="_blank" rel="noopener">MDN: WebRTC API</a> — lý do trình duyệt có thể lộ địa chỉ mạng nếu không được cấu hình.</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling" target="_blank" rel="noopener">MDN: Proxy servers and tunneling</a></li></ul>
 <p><a href="/tat-ca-khu-vuc">Chọn proxy theo quốc gia →</a> · <a href="/chia-se/meo-tranh-mat-tai-khoan-khi-dung-proxy">Mẹo tránh mất tài khoản →</a></p>
 </div>
 
@@ -277,8 +283,8 @@
 <script src="/js/site-header.js?v=20261226fix2"></script>
 <script src="/js/auth.js?v=20260909hdr2"></script>
 <script src="/js/layout.js"></script>
-<script src="/js/chia-se-data.js?v=20261227schema"></script>
+<script src="/js/chia-se-data.js?v=20261227eeat"></script>
 <script src="/js/blog-runtime.js?v=20260911seo2"></script>
-<script src="/js/chia-se-bai.js?v=20261227schema"></script>
+<script src="/js/chia-se-bai.js?v=20261227eeat"></script>
 </body>
 </html>

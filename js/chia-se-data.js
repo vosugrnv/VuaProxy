@@ -35,7 +35,8 @@ const SHARE_POSTS = [
     catLabel: "Tin tức",
     date: "2026-09-10",
     dateLabel: "10/09/2026",
-    readTime: "12 phút đọc",
+    readTime: "14 phút đọc",
+    dateModified: "2026-12-27",
     image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
     keywords:
       "proxy dân cư, proxy datacenter, residential vs datacenter, proxy IPv4, mua proxy",
@@ -62,6 +63,12 @@ const SHARE_POSTS = [
       '<div class="share-faq-item"><h3>Proxy tĩnh khác proxy xoay?</h3><p>Tĩnh giữ một IP trong thời hạn thuê; xoay đổi IP theo phiên hoặc request. Chọn tĩnh khi cần session ổn định; chọn xoay khi cần phân tán nhiều IP.</p></div>',
       '<div class="share-faq-item"><h3>Có hỗ trợ HTTP và SOCKS5 không?</h3><p>Hầu hết gói trên Vua Proxy hỗ trợ giao thức phổ biến. Xem mô tả sản phẩm theo quốc gia và bài <a href="/chia-se/huong-dan-dung-proxy-http-socks5">HTTP vs SOCKS5</a>.</p></div>',
       '<div class="share-faq-item"><h3>Mua bao nhiêu IP lần đầu?</h3><p>Nên bắt đầu ít IP để kiểm tra chất lượng, rồi mới tăng số lượng. Tránh mua dư khi chưa rõ nhu cầu — xem thêm <a href="/chia-se/meo-toi-uu-chi-phi-thue-proxy">mẹo tối ưu chi phí</a>.</p></div>',
+      "<h2>Cách tự kiểm tra trước khi chọn loại IP</h2>",
+      "<p>Bài này không đưa một con số tốc độ dùng chung cho mọi quốc gia. Ping và tốc độ đổi theo tuyến mạng của bạn, quốc gia IP và thời điểm đo. Hãy tự đo trên đúng gói định mua:</p>",
+      "<ol><li>Mua hoặc dùng thử 1 IP đúng quốc gia cần dùng.</li><li>Gắn IP vào tool, bấm Check proxy, xác nhận quốc gia.</li><li>Mở cùng một trang đích vài lần và ghi lại thời gian tải, tỷ lệ timeout.</li><li>Nếu dùng gói tĩnh, kiểm tra IP không đổi giữa các lần check.</li><li>Chỉ tăng số lượng khi IP đạt yêu cầu của việc bạn đang làm.</li></ol>",
+      "<p>Cách đo và các dấu hiệu nên dừng lại được viết kỹ hơn trong <a href=\"/chia-se/meo-kiem-tra-ip-proxy-sach-truoc-khi-dung\">checklist kiểm tra IP</a>. Danh mục đang bán: <a href=\"/tat-ca-san-pham/proxy/proxy-dan-cu\">proxy dân cư</a> và <a href=\"/tat-ca-san-pham/proxy/proxy-datacenter\">proxy datacenter</a>.</p>",
+      "<h2>Tài liệu gốc</h2>",
+      "<ul><li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling\" target=\"_blank\" rel=\"noopener\">MDN: Proxy servers and tunneling</a> — proxy đứng giữa trình duyệt và máy chủ đích.</li><li><a href=\"https://www.rfc-editor.org/rfc/rfc9110.html\" target=\"_blank\" rel=\"noopener\">RFC 9110</a> — đặc tả HTTP, gồm cách proxy chuyển tiếp yêu cầu.</li></ul>",
       '<p><strong>Bước tiếp theo:</strong> <a href="/tat-ca-khu-vuc">Chọn quốc gia mua proxy</a> · <a href="/chia-se/huong-dan-mua-proxy-tren-vuaproxy">Hướng dẫn mua trong 3 bước</a></p>'
     ])
   },
@@ -188,7 +195,8 @@ const SHARE_POSTS = [
     catLabel: "Hướng dẫn",
     date: "2026-09-08",
     dateLabel: "08/09/2026",
-    readTime: "12 phút đọc",
+    readTime: "14 phút đọc",
+    dateModified: "2026-12-27",
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
     keywords: "antidetect proxy, AdsPower, GoLogin, Multilogin, Hidemyacc, cấu hình proxy",
     body: postBody([
@@ -210,6 +218,13 @@ const SHARE_POSTS = [
       "<h2>FAQ</h2>",
       '<div class="share-faq-item"><h3>Nên HTTP hay SOCKS5?</h3><p>Làm theo khuyến nghị của tool. Cả hai đều phổ biến — đọc <a href="/chia-se/huong-dan-dung-proxy-http-socks5">hướng dẫn HTTP & SOCKS5</a>.</p></div>',
       '<div class="share-faq-item"><h3>Proxy hết hạn thì sao?</h3><p>Mua / gia hạn gói mới trên Vua Proxy, cập nhật lại thông tin trong profile. Đừng dùng proxy lạ từ nguồn ngoài.</p></div>',
+      "<h2>Các trường cần điền, theo đúng thứ tự</h2>",
+      "<p>Dù giao diện AdsPower, GoLogin hay Multilogin khác nhau, một proxy thủ công luôn cần cùng nhóm thông tin lấy từ đơn hàng:</p>",
+      "<ul><li><strong>Protocol:</strong> HTTP hoặc SOCKS5, đúng loại tool đang chọn.</li><li><strong>Host:</strong> IP hoặc tên máy chủ, không kèm <code>http://</code>.</li><li><strong>Port:</strong> chỉ phần số.</li><li><strong>Username</strong> và <strong>Password:</strong> dán nguyên văn, không thêm khoảng trắng đầu hoặc cuối.</li></ul>",
+      "<p>Sau khi Check proxy thành công, mở trang kiểm tra IP ngay trong profile vừa lưu. Quốc gia phải khớp đơn hàng. Nếu tool có mục timezone và language, đặt theo quốc gia đó trước khi đăng nhập.</p>",
+      "<p>Ảnh minh họa trong bài là ảnh hướng dẫn chung, không phải ảnh chụp một đơn hàng cụ thể. Thông tin host, port, user và pass chỉ lấy trong đơn trên Vua Proxy.</p>",
+      "<h2>Tài liệu gốc</h2>",
+      "<ul><li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling\" target=\"_blank\" rel=\"noopener\">MDN: Proxy servers and tunneling</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc1928.html\" target=\"_blank\" rel=\"noopener\">RFC 1928: SOCKS Protocol Version 5</a></li><li><a href=\"/chia-se/huong-dan-dung-proxy-http-socks5\">Bài HTTP và SOCKS5 trên Vua Proxy</a></li></ul>",
       '<p><a href="/lien-he">Cần hỗ trợ? Chat với Vua Proxy →</a> · <a href="/tat-ca-khu-vuc">Mua proxy theo quốc gia →</a></p>'
     ])
   },
@@ -226,7 +241,8 @@ const SHARE_POSTS = [
     catLabel: "Mẹo dùng proxy",
     date: "2026-09-07",
     dateLabel: "07/09/2026",
-    readTime: "11 phút đọc",
+    readTime: "13 phút đọc",
+    dateModified: "2026-12-27",
     image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80",
     keywords: "kiểm tra proxy, IP sạch, blacklist proxy, check IP, DNS leak",
     body: postBody([
@@ -252,6 +268,12 @@ const SHARE_POSTS = [
       "<h2>FAQ</h2>",
       '<div class="share-faq-item"><h3>IP “sạch” nghĩa là gì?</h3><p>Thường hiểu là IP dùng được cho mục đích của bạn: đúng quốc gia, kết nối ổn, không bị tool đánh dấu nặng. Không có IP “vĩnh viễn sạch” với mọi nền tảng.</p></div>',
       '<div class="share-faq-item"><h3>Có cần check lại mỗi ngày?</h3><p>Với nick đang chạy, check lại khi đổi proxy, sau khi gia hạn, hoặc khi thấy đăng nhập bất thường / checkpoint.</p></div>',
+      "<h2>Cách tự đo ping và độ ổn định</h2>",
+      "<p>Không có một mức ping chuẩn cho mọi quốc gia. IP Mỹ đo từ Việt Nam thường chậm hơn IP trong nước, và điều đó chưa có nghĩa IP hỏng. Hãy đo trên chính máy và mạng bạn sẽ dùng:</p>",
+      "<ol><li>Bật proxy trong đúng profile, không đo bằng trình duyệt thường.</li><li>Check IP 5 lần liên tiếp. Với gói tĩnh, địa chỉ phải giữ nguyên.</li><li>Ghi lại số lần timeout và thời gian mở trang đích bạn thật sự cần.</li><li>Nếu trang đích mở được, quốc gia đúng, và không lộ IP máy, IP đạt bước kiểm tra cơ bản.</li><li>Nếu timeout liên tục hoặc sai quốc gia, dừng lại và đối chiếu đơn hàng trước khi đăng nhập.</li></ol>",
+      "<p>Vua Proxy không công bố một bảng ping cố định trong bài này, vì kết quả phụ thuộc tuyến mạng tại thời điểm bạn đo.</p>",
+      "<h2>Tài liệu gốc</h2>",
+      "<ul><li><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API\" target=\"_blank\" rel=\"noopener\">MDN: WebRTC API</a> — lý do trình duyệt có thể lộ địa chỉ mạng nếu không được cấu hình.</li><li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling\" target=\"_blank\" rel=\"noopener\">MDN: Proxy servers and tunneling</a></li></ul>",
       '<p><a href="/tat-ca-khu-vuc">Chọn proxy theo quốc gia →</a> · <a href="/chia-se/meo-tranh-mat-tai-khoan-khi-dung-proxy">Mẹo tránh mất tài khoản →</a></p>'
     ])
   },
@@ -411,7 +433,8 @@ const SHARE_POSTS = [
     catLabel: "Hướng dẫn",
     date: "2026-09-02",
     dateLabel: "02/09/2026",
-    readTime: "10 phút đọc",
+    readTime: "12 phút đọc",
+    dateModified: "2026-12-27",
     image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
     keywords: "proxy HTTP, SOCKS5, cấu hình proxy, HTTP vs SOCKS5",
     body: postBody([
@@ -430,6 +453,12 @@ const SHARE_POSTS = [
       "<h2>FAQ</h2>",
       '<div class="share-faq-item"><h3>SOCKS5 có “ẩn danh hơn” HTTP không?</h3><p>Không nên hiểu đơn giản như vậy. Độ an toàn phụ thuộc IP, cách dùng profile, và cấu hình leak — không chỉ tên protocol.</p></div>',
       '<div class="share-faq-item"><h3>Vua Proxy hỗ trợ protocol nào?</h3><p>Xem mô tả gói / thông tin đơn hàng theo quốc gia bạn mua. Khi cấu hình, chọn đúng loại tool yêu cầu.</p></div>',
+      "<h2>Ví dụ cấu hình, không dùng số liệu đo sẵn</h2>",
+      "<p>Giả sử đơn hàng giao host <code>203.0.113.10</code>, port <code>8000</code>, username và password. Đây là địa chỉ mẫu, không phải proxy thật.</p>",
+      "<ol><li>Trong tool, chọn đúng HTTP hoặc SOCKS5 như đơn hàng hoặc như tool yêu cầu.</li><li>Host: <code>203.0.113.10</code>. Không dán cả chuỗi <code>http://203.0.113.10:8000</code> vào ô host nếu tool đã tách port.</li><li>Port: <code>8000</code>.</li><li>Điền username và password, rồi bấm Check.</li><li>Nếu Check thất bại, đổi protocol một lần cho khớp máy chủ. Đừng đổi liên tục khi chưa đọc lại đơn hàng.</li></ol>",
+      "<p>HTTP phù hợp phần lớn lưu lượng web. SOCKS5 chuyển tiếp kết nối TCP và, tùy máy chủ, cả UDP. Chọn loại nào là theo máy chủ và tool, không phải vì tên giao thức làm IP “sạch” hơn.</p>",
+      "<h2>Tài liệu gốc</h2>",
+      "<ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc9110.html\" target=\"_blank\" rel=\"noopener\">RFC 9110: HTTP Semantics</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc1928.html\" target=\"_blank\" rel=\"noopener\">RFC 1928: SOCKS Protocol Version 5</a></li><li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling\" target=\"_blank\" rel=\"noopener\">MDN: Proxy servers and tunneling</a></li></ul>",
       '<p><a href="/tat-ca-khu-vuc">Mua proxy theo quốc gia →</a> · <a href="/chia-se/meo-kiem-tra-ip-proxy-sach-truoc-khi-dung">Checklist kiểm tra IP →</a></p>'
     ])
   },

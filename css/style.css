@@ -2526,6 +2526,10 @@ a.cart-btn,
 .listing-intro h2 + h2,
 .listing-intro-body h2:not(:first-child){margin-top:28px}
 .listing-intro-body p{font-size:15px;line-height:1.75;color:#334155;margin:0 0 12px}
+.share-guide{margin:14px 0 8px;max-width:820px}
+.share-guide p,.share-guide li{font-size:15px;line-height:1.7;color:#334155}
+.share-guide ul{margin:8px 0 12px;padding-left:20px}
+.share-guide a{color:#0f766e}
 .listing-faq-item{padding:18px 0;border-bottom:1px solid #e5e7eb}
 .listing-faq-item:last-child{border-bottom:none}
 .listing-faq-item h3{font-size:16px;font-weight:700;margin:0 0 8px;color:#0f172a}

@@ -64,7 +64,7 @@
     description: desc,
     image: [absSiteUrl(post.ogImage || post.image)].filter(Boolean),
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.dateModified || post.date,
     author: {"@type":"Organization", name:"Vua Proxy"},
     publisher: {
       "@type":"Organization",
@@ -89,7 +89,7 @@
 
   document.getElementById("articleCat").textContent = post.catLabel;
   document.getElementById("articleTitle").textContent = post.title;
-  document.getElementById("articleMeta").textContent = `${post.dateLabel} · ${post.readTime}`;
+  document.getElementById("articleMeta").textContent = `${post.dateLabel} · ${post.readTime} · Biên tập: Vua Proxy`;
   document.getElementById("articleCover").src = post.image;
   document.getElementById("articleCover").alt = post.title;
   document.getElementById("articleBody").innerHTML = post.body;

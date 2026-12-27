@@ -30,7 +30,7 @@
 <meta property="og:image" content="https://www.vuaproxy.cloud/images/og-vuaproxy.png?v=20261226">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://www.vuaproxy.cloud/"},{"@type":"ListItem","position":2,"name":"Chia sẻ","item":"https://www.vuaproxy.cloud/chia-se"},{"@type":"ListItem","position":3,"name":"Hướng dẫn gắn proxy vào trình duyệt antidetect","item":"https://www.vuaproxy.cloud/chia-se/huong-dan-gan-proxy-vao-trinh-duyet-antidetect"}]}</script>
 <meta property="og:type" content="article">
-<script type="application/ld+json" id="articleJsonLd">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hướng dẫn gắn proxy vào trình duyệt antidetect","description":"Cách lấy host/port/user/pass từ đơn Vua Proxy và cấu hình proxy trên antidetect (AdsPower, GoLogin, Multilogin, Hidemyacc…). Checklist lỗi thường gặp.","image":["https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80"],"datePublished":"2026-09-08","dateModified":"2026-09-08","author":{"@type":"Organization","name":"Vua Proxy","url":"https://www.vuaproxy.cloud/"},"publisher":{"@type":"Organization","name":"Vua Proxy","logo":{"@type":"ImageObject","url":"https://www.vuaproxy.cloud/images/logo-vuaproxy.webp"}},"mainEntityOfPage":"https://www.vuaproxy.cloud/chia-se/huong-dan-gan-proxy-vao-trinh-duyet-antidetect"}</script>
+<script type="application/ld+json" id="articleJsonLd">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hướng dẫn gắn proxy vào trình duyệt antidetect","description":"Cách lấy host/port/user/pass từ đơn Vua Proxy và cấu hình proxy trên antidetect (AdsPower, GoLogin, Multilogin, Hidemyacc…). Checklist lỗi thường gặp.","image":["https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80"],"datePublished":"2026-09-08","dateModified":"2026-12-27","author":{"@type":"Organization","name":"Vua Proxy","url":"https://www.vuaproxy.cloud/"},"publisher":{"@type":"Organization","name":"Vua Proxy","logo":{"@type":"ImageObject","url":"https://www.vuaproxy.cloud/images/logo-vuaproxy.webp"}},"mainEntityOfPage":"https://www.vuaproxy.cloud/chia-se/huong-dan-gan-proxy-vao-trinh-duyet-antidetect"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -154,6 +154,13 @@
 <h2>FAQ</h2>
 <div class="share-faq-item"><h3>Nên HTTP hay SOCKS5?</h3><p>Làm theo khuyến nghị của tool. Cả hai đều phổ biến — đọc <a href="/chia-se/huong-dan-dung-proxy-http-socks5">hướng dẫn HTTP & SOCKS5</a>.</p></div>
 <div class="share-faq-item"><h3>Proxy hết hạn thì sao?</h3><p>Mua / gia hạn gói mới trên Vua Proxy, cập nhật lại thông tin trong profile. Đừng dùng proxy lạ từ nguồn ngoài.</p></div>
+<h2>Các trường cần điền, theo đúng thứ tự</h2>
+<p>Dù giao diện AdsPower, GoLogin hay Multilogin khác nhau, một proxy thủ công luôn cần cùng nhóm thông tin lấy từ đơn hàng:</p>
+<ul><li><strong>Protocol:</strong> HTTP hoặc SOCKS5, đúng loại tool đang chọn.</li><li><strong>Host:</strong> IP hoặc tên máy chủ, không kèm <code>http://</code>.</li><li><strong>Port:</strong> chỉ phần số.</li><li><strong>Username</strong> và <strong>Password:</strong> dán nguyên văn, không thêm khoảng trắng đầu hoặc cuối.</li></ul>
+<p>Sau khi Check proxy thành công, mở trang kiểm tra IP ngay trong profile vừa lưu. Quốc gia phải khớp đơn hàng. Nếu tool có mục timezone và language, đặt theo quốc gia đó trước khi đăng nhập.</p>
+<p>Ảnh minh họa trong bài là ảnh hướng dẫn chung, không phải ảnh chụp một đơn hàng cụ thể. Thông tin host, port, user và pass chỉ lấy trong đơn trên Vua Proxy.</p>
+<h2>Tài liệu gốc</h2>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling" target="_blank" rel="noopener">MDN: Proxy servers and tunneling</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1928.html" target="_blank" rel="noopener">RFC 1928: SOCKS Protocol Version 5</a></li><li><a href="/chia-se/huong-dan-dung-proxy-http-socks5">Bài HTTP và SOCKS5 trên Vua Proxy</a></li></ul>
 <p><a href="/lien-he">Cần hỗ trợ? Chat với Vua Proxy →</a> · <a href="/tat-ca-khu-vuc">Mua proxy theo quốc gia →</a></p>
 </div>
 
@@ -273,8 +280,8 @@
 <script src="/js/site-header.js?v=20261226fix2"></script>
 <script src="/js/auth.js?v=20260909hdr2"></script>
 <script src="/js/layout.js"></script>
-<script src="/js/chia-se-data.js?v=20261227schema"></script>
+<script src="/js/chia-se-data.js?v=20261227eeat"></script>
 <script src="/js/blog-runtime.js?v=20260911seo2"></script>
-<script src="/js/chia-se-bai.js?v=20261227schema"></script>
+<script src="/js/chia-se-bai.js?v=20261227eeat"></script>
 </body>
 </html>
