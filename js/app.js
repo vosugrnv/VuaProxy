@@ -130,7 +130,7 @@ const REVIEWS = [
     name: "Phương Thảo",
     handle: "@thaoproxy",
     avatar: "images/reviews/avt10.jpg?v=vn1",
-    text: "Giá bán lại bên này quá hời luôn, mình đang kiếm ổn hơn so với chỗ cũ. Support 08:00–22:00 thì nhiệt tình khỏi bàn, hỗ trợ từng bước lúc mình mới bắt đầu. Proxy residential xoay scale account ổn, ít die — rất đáng hợp tác lâu dài."
+    text: "Giá bán lại bên này quá hời luôn, mình đang kiếm ổn hơn so với chỗ cũ. Support 24/7 thì nhiệt tình khỏi bàn, hỗ trợ từng bước lúc mình mới bắt đầu. Proxy residential xoay scale account ổn, ít die — rất đáng hợp tác lâu dài."
   },
   {
     name: "Hữu Dũng",

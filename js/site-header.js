@@ -90,7 +90,7 @@
       "</div>" +
       '<a href="/lien-he" class="header-phone hide-mobile" title="Liên hệ hỗ trợ">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>' +
-      "<span>Hỗ trợ 08:00–22:00</span></a>" +
+      "<span>Hỗ trợ 24/7</span></a>" +
       '<button class="icon-btn hide-desktop" id="userBtn" aria-label="Tài khoản">' +
       ACCOUNT_SVG +
       "</button>" +
@@ -504,7 +504,7 @@
       '<img class="logo-img" src="/images/logo-vuaproxy.webp?v=20261225" alt="Vua Proxy" width="520" height="140">' +
       "</a>" +
       '<p class="footer-desc">Vua Proxy cung cấp proxy tĩnh IPv4 và proxy xoay residential đa quốc gia — IP sạch, giao tự động, bảo hành rõ ràng.</p>' +
-      '<p class="footer-desc"><strong>Giờ làm việc:</strong> 08:00 - 22:00 , <strong>phục vụ tất cả các ngày</strong> (kể cả Lễ &amp; Tết).</p>' +
+      '<p class="footer-desc"><strong>Giờ hỗ trợ:</strong> 24/7, <strong>tất cả các ngày</strong> (kể cả Lễ &amp; Tết).</p>' +
       '<p class="footer-heading">Theo dõi chúng tôi</p>' +
       '<div class="social-icons">' +
       '<a href="https://www.facebook.com/vuaproxy" target="_blank" rel="noopener" class="social-icon social-fb" aria-label="Facebook"><svg viewBox="0 0 512 512"><path fill="currentColor" d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5l0-170.3-52.8 0 0-78.2 52.8 0 0-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4l0 70.8c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2l0 27.8 83.6 0-14.4 78.2-69.3 0 0 175.9C413.8 494.8 512 386.9 512 256z"/></svg></a>' +

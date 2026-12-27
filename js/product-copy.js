@@ -98,7 +98,7 @@
     var codeBit = code ? " (" + code + ")" : "";
     var meta =
       "Mua " + (p.name || "proxy") + " — " + info.kind + " tại " + country + codeBit +
-      ". Giá từ " + price + ", giao tự động, HTTP/SOCKS5, hỗ trợ 08:00–22:00.";
+      ". Giá từ " + price + ", giao tự động, HTTP/SOCKS5, hỗ trợ 24/7.";
     var html =
       "<h2>" + esc(p.name || "Proxy") + " dùng để làm gì?</h2>" +
       "<p>" + esc(info.lead) + " " + esc(regionUse(region, country)) + "</p>" +
@@ -111,10 +111,10 @@
       "<li>Loại gói: " + esc(info.kind) + ".</li>" +
       "<li>Chọn Type HTTP hoặc SOCKS5 khi đặt mua.</li>" +
       "<li>Bảo hành 1 đổi 1 nếu lỗi thuộc phạm vi nhà cung cấp.</li>" +
-      "<li>Hỗ trợ kỹ thuật qua chat từ 08:00 đến 22:00 hàng ngày.</li>" +
+      "<li>Hỗ trợ kỹ thuật qua chat 24/7.</li>" +
       "</ul>" +
       "<h2>Nhận proxy " + esc(country) + " sau khi thanh toán</h2>" +
-      "<p>Sau khi đơn thành công, " + esc(p.name || "proxy") + " được giao vào tài khoản kèm host, port, user và password. Cần hỗ trợ thêm, nhắn chat trên website trong giờ 08:00–22:00.</p>";
+      "<p>Sau khi đơn thành công, " + esc(p.name || "proxy") + " được giao vào tài khoản kèm host, port, user và password. Cần hỗ trợ thêm, nhắn chat trên website 24/7.</p>";
     return { meta: meta, html: html, schemaDesc: meta };
   }
 

@@ -6,7 +6,7 @@ const SHARED_INTRO_HTML = `
   <p>Proxy là máy chủ trung gian để kết nối của bạn đi ra bằng một địa chỉ IP khác. Vua Proxy bán proxy dân cư, proxy datacenter và gói nhiều IP theo quốc gia, hỗ trợ HTTP và SOCKS5.</p>
   <h2>Cách chọn gói</h2>
   <p>Chọn quốc gia trước, rồi chọn loại IP: dân cư khi cần IP nhà mạng, datacenter khi cần tốc độ và chi phí thấp hơn. Mỗi gói ghi rõ số ngày, số IP và điều kiện bảo hành. Đọc mô tả trước khi đặt đơn.</p>
-  <p>Sau khi thanh toán, hệ thống giao host, port, username và password vào đơn hàng. Hỗ trợ qua chat trên website và email <a href="mailto:support@vuaproxy.cloud">support@vuaproxy.cloud</a>, trong giờ 08:00–22:00.</p>
+  <p>Sau khi thanh toán, hệ thống giao host, port, username và password vào đơn hàng. Hỗ trợ qua chat trên website và email <a href="mailto:support@vuaproxy.cloud">support@vuaproxy.cloud</a>, 24/7.</p>
 `;
 
 const CATEGORY_INTROS = {
@@ -16,7 +16,7 @@ const CATEGORY_INTROS = {
     <p>Một số nền tảng nhận ra IP máy chủ dễ hơn IP nhà mạng. Nếu bạn đăng nhập tài khoản quan trọng, chạy ads hoặc nuôi nick dài ngày, hãy xem thêm <a href="/tat-ca-san-pham/proxy/proxy-dan-cu">proxy dân cư</a> và bài <a href="/chia-se/proxy-dan-cu-va-datacenter-khac-nhau-the-nao">so sánh dân cư với datacenter</a>.</p>
     <h2>Cách mua trên trang này</h2>
     <p>Lọc gói theo quốc gia, chọn dùng chung hoặc dùng riêng nếu gói có hai lựa chọn, rồi chọn số ngày và giao thức HTTP hoặc SOCKS5. Giá niêm yết nằm trên từng thẻ sản phẩm. Sau thanh toán, thông tin proxy được giao vào đơn hàng.</p>
-    <p>Trước khi gắn IP vào việc chính, kiểm tra đúng quốc gia và kết nối theo <a href="/chia-se/meo-kiem-tra-ip-proxy-sach-truoc-khi-dung">checklist kiểm tra IP</a>. Cần hỗ trợ thì chat trên website hoặc gửi email, trong giờ 08:00–22:00.</p>
+    <p>Trước khi gắn IP vào việc chính, kiểm tra đúng quốc gia và kết nối theo <a href="/chia-se/meo-kiem-tra-ip-proxy-sach-truoc-khi-dung">checklist kiểm tra IP</a>. Cần hỗ trợ thì chat trên website hoặc gửi email, 24/7.</p>
   `,
   "proxy-dan-cu": `
     <h2>Proxy dân cư dùng khi nào?</h2>
@@ -30,12 +30,12 @@ const CATEGORY_INTROS = {
     <p>Nhóm này gom các gói proxy dân cư có IP Việt Nam. Dùng khi bạn cần xem giá, nội dung hoặc chạy tài khoản theo thị trường trong nước, với múi giờ và ngôn ngữ khớp người dùng tại Việt Nam.</p>
     <p>Nếu chỉ cần IP máy chủ tại Việt Nam cho tool hoặc kiểm thử, xem gói datacenter trên <a href="/tat-ca-khu-vuc/proxy-viet-nam">trang Proxy Việt Nam</a>. Với tài khoản quan trọng, ưu tiên IP tĩnh và không đổi proxy giữa phiên đăng nhập.</p>
     <h2>Cách mua trên trang này</h2>
-    <p>Chọn gói theo số IP và số ngày, thanh toán trên website, rồi nhận host, port, username và password trong đơn hàng. Kiểm tra IP ra đúng Việt Nam trước khi đăng nhập. Hỗ trợ trong giờ 08:00–22:00.</p>
+    <p>Chọn gói theo số IP và số ngày, thanh toán trên website, rồi nhận host, port, username và password trong đơn hàng. Kiểm tra IP ra đúng Việt Nam trước khi đăng nhập. Hỗ trợ 24/7.</p>
   `,
   "luna-proxy": `
     <h2>Gói Luna proxy</h2>
     <p>Danh mục Luna proxy gom các gói đang gắn nhãn này trên Vua Proxy. Đọc mô tả từng gói để biết quốc gia, số IP, thời hạn và giao thức trước khi đặt.</p>
-    <p>Sau thanh toán, thông tin kết nối nằm trong đơn hàng. Chọn đúng HTTP hoặc SOCKS5 theo tool bạn dùng — xem <a href="/chia-se/huong-dan-dung-proxy-http-socks5">HTTP và SOCKS5</a>. Nếu gói lỗi thuộc phạm vi bảo hành, mở đơn và chat hỗ trợ trong giờ 08:00–22:00.</p>
+    <p>Sau thanh toán, thông tin kết nối nằm trong đơn hàng. Chọn đúng HTTP hoặc SOCKS5 theo tool bạn dùng — xem <a href="/chia-se/huong-dan-dung-proxy-http-socks5">HTTP và SOCKS5</a>. Nếu gói lỗi thuộc phạm vi bảo hành, mở đơn và chat hỗ trợ 24/7.</p>
   `,
   "9proxy": `
     <h2>Gói 9Proxy</h2>
