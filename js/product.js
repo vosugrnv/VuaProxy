@@ -140,8 +140,28 @@ function esc(s){
 }
 
 function absoluteUrl(){
-  try { return new URL(seoPath, location.origin).href; }
-  catch { return seoPath; }
+  try { return new URL(seoPath, "https://www.vuaproxy.cloud").href; }
+  catch { return "https://www.vuaproxy.cloud" + seoPath; }
+}
+
+function absSiteUrl(pathOrUrl){
+  const s = String(pathOrUrl || "");
+  if(/^https?:\/\//i.test(s)) return s;
+  return "https://www.vuaproxy.cloud" + (s.startsWith("/") ? s : "/" + s);
+}
+
+function productBreadcrumb(p){
+  const countryName = (p && p.countryName) || "quốc gia";
+  const countryPath = (p && p.href) || "/tat-ca-khu-vuc";
+  return {
+    countryLabel: "Proxy " + countryName,
+    countryPath: countryPath,
+    items: [
+      { name: "Tất cả Proxy", url: "https://www.vuaproxy.cloud/tat-ca-san-pham" },
+      { name: "Proxy " + countryName, url: absSiteUrl(countryPath) },
+      { name: p.name, url: absoluteUrl() }
+    ]
+  };
 }
 
 function applySeo(){
@@ -164,7 +184,8 @@ function applySeo(){
   setMeta("property", "og:description", desc);
   setMeta("property", "og:type", "product");
   setMeta("property", "og:url", absoluteUrl());
-  setMeta("property", "og:image", product.image);
+  setMeta("property", "og:image", absSiteUrl(product.image));
+  setMeta("name", "twitter:image", absSiteUrl(product.image));
   setMeta("name", "twitter:card", "summary_large_image");
 
   let link = document.querySelector('link[rel="canonical"]');
@@ -187,7 +208,7 @@ function applySeo(){
     "@context":"https://schema.org",
     "@type":"Product",
     name: product.name,
-    image: [product.image],
+    image: [absSiteUrl(product.image)],
     description: desc,
     sku: String(product.id),
     brand: {"@type":"Brand", name:"Vua Proxy"},
@@ -209,23 +230,13 @@ function applySeo(){
     bld.id = "breadcrumbJsonLd";
     document.head.appendChild(bld);
   }
-  const origin = (() => { try { return location.origin; } catch { return ""; } })();
-  const listingUrl = origin + "/tat-ca-san-pham";
-  const parentPath = typeof categoryListingPath === "function"
-    ? categoryListingPath(cat.parentSlug)
-    : listingUrl + "/" + cat.parentSlug;
-  const childPath = typeof categoryListingPath === "function"
-    ? categoryListingPath(cat.parentSlug, cat.slug)
-    : listingUrl + "/" + cat.parentSlug + "/" + cat.slug;
+  const crumbs = productBreadcrumb(product);
   bld.textContent = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Tất cả Proxy", item: listingUrl },
-      { "@type": "ListItem", position: 2, name: cat.parentLabel, item: origin + parentPath },
-      { "@type": "ListItem", position: 3, name: cat.label, item: origin + childPath },
-      { "@type": "ListItem", position: 4, name: product.name, item: absoluteUrl() }
-    ]
+    itemListElement: crumbs.items.map(function(item, i){
+      return { "@type": "ListItem", position: i + 1, name: item.name, item: item.url };
+    })
   });
 
   if(location.protocol === "http:" || location.protocol === "https:"){
@@ -516,10 +527,10 @@ function renderReviews(){
 
 applySeo();
 
+const visibleCrumbs = productBreadcrumb(product);
 document.getElementById("breadcrumb").innerHTML =
   '<a href="/tat-ca-san-pham">Tất cả Proxy</a><span class="sep">›</span>' +
-  '<a href="' + (typeof categoryListingPath === "function" ? categoryListingPath(cat.parentSlug) : ("/tat-ca-san-pham/" + cat.parentSlug)) + '">' + esc(cat.parentLabel) + '</a><span class="sep">›</span>' +
-  '<a href="' + (typeof categoryListingPath === "function" ? categoryListingPath(cat.parentSlug, cat.slug) : ("/tat-ca-san-pham/" + cat.parentSlug + "/" + cat.slug)) + '">' + esc(cat.label) + '</a><span class="sep">›</span>' +
+  '<a href="' + esc(visibleCrumbs.countryPath) + '">' + esc(visibleCrumbs.countryLabel) + '</a><span class="sep">›</span>' +
   '<span class="current">' + esc(product.name) + '</span>';
 
 document.getElementById("prodImage").src = product.image;

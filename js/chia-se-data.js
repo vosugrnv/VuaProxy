@@ -376,7 +376,7 @@ const SHARE_POSTS = [
     date: "2026-09-03",
     dateLabel: "03/09/2026",
     readTime: "9 phút đọc",
-    image: "/images/logo-vuaproxy.webp?v=20261225",
+    image: "https://www.vuaproxy.cloud/images/og-vuaproxy.png?v=20261226",
     keywords: "Vua Proxy, mua proxy uy tín, proxy đa quốc gia, vuaproxy.cloud",
     body: postBody([
       "<p><strong>Vua Proxy</strong> tập trung vào proxy: <strong>proxy tĩnh IPv4</strong> và <strong>proxy xoay residential</strong> đa quốc gia. Đây không phải sàn tài khoản AI hay tool linh tinh — sản phẩm chính là IP để bạn gắn vào việc ads, antidetect, research.</p>",

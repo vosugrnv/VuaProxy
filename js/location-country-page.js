@@ -869,6 +869,14 @@
           inLanguage: "vi"
         },
         {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Trang chủ", item: "https://www.vuaproxy.cloud/" },
+            { "@type": "ListItem", position: 2, name: "Tất cả khu vực", item: "https://www.vuaproxy.cloud/tat-ca-khu-vuc" },
+            { "@type": "ListItem", position: 3, name: "Proxy " + seo.name, item: "https://www.vuaproxy.cloud" + countryHref(country) }
+          ]
+        },
+        {
           "@type": "FAQPage",
           mainEntity: seo.faqs.map(function (f) {
             return {

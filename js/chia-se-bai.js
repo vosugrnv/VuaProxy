@@ -3,6 +3,12 @@
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
+  function absSiteUrl(u){
+    const s = String(u || "");
+    if(!s) return "";
+    if(/^https?:\/\//i.test(s)) return s;
+    return "https://www.vuaproxy.cloud" + (s.startsWith("/") ? s : "/" + s);
+  }
 
   function resolvePost(){
     const params = new URLSearchParams(location.search);
@@ -37,7 +43,7 @@
   setMeta("property", "og:title", post.metaTitle || post.title);
   setMeta("property", "og:description", desc);
   setMeta("property", "og:type", "article");
-  setMeta("property", "og:image", post.ogImage || post.image || "");
+  setMeta("property", "og:image", absSiteUrl(post.ogImage || post.image || ""));
   let canon = document.querySelector('link[rel="canonical"]');
   if(!canon){
     canon = document.createElement("link");
@@ -56,7 +62,7 @@
     "@type": "BlogPosting",
     headline: post.title,
     description: desc,
-    image: [post.ogImage || post.image].filter(Boolean),
+    image: [absSiteUrl(post.ogImage || post.image)].filter(Boolean),
     datePublished: post.date,
     dateModified: post.date,
     author: {"@type":"Organization", name:"Vua Proxy"},
